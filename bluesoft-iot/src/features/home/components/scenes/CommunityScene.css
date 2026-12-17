@@ -1,0 +1,101 @@
+/* One shared 10 s loop. Milestones:
+   0-15 car rolls in | 17-30 pass scanned | 31 granted | 33-41 barrier up | 42 car leaves
+   62-70 barrier down | 86-90 phone resets | 90-100 next car approaches */
+.scn .com-strong{font-size:16px;font-weight:700}
+.scn .com-soft{font-size:14.5px;fill:var(--muted)}
+.scn .com-soft.dark{fill:var(--ink)}
+.scn .com-sign{font-size:15px;font-weight:700;fill:#fff}
+.scn .com-pill{font-size:15px;font-weight:700;fill:#1A4FB5}
+.scn .com-pill.on{fill:#fff}
+.scn .com-pill.warm{fill:#8A4B00}
+
+.com-cloud{animation:com-cloud 10s ease-in-out infinite}
+.com-tree{transform-origin:0 0;animation:com-tree 5s ease-in-out infinite}
+.com-pool{fill:var(--accent2);opacity:.16}
+.com-guard{animation:com-guard 5s ease-in-out infinite}
+@keyframes com-cloud{50%{transform:translateX(22px)}}
+@keyframes com-tree{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg)}}
+@keyframes com-guard{0%,100%{transform:translateX(-3px)}50%{transform:translateX(5px)}}
+
+.com-lit{fill:#FFC65C}
+.com-lit-1{animation:com-lit-1 10s linear infinite}
+.com-lit-2{animation:com-lit-2 10s linear infinite}
+.com-lit-3{animation:com-lit-3 10s linear infinite}
+@keyframes com-lit-1{0%,9%{opacity:0}12%,92%{opacity:1}95%,100%{opacity:0}}
+@keyframes com-lit-2{0%,37%{opacity:0}40%,96%{opacity:1}99%,100%{opacity:0}}
+@keyframes com-lit-3{0%,20%{opacity:1}23%,66%{opacity:0}69%,100%{opacity:1}}
+
+/* The easing pairs keep speed continuous: steady approach, even braking, even pull-away, steady exit. */
+.com-car{animation:com-car 10s linear infinite}
+.com-wheel{animation:com-wheel 10s linear infinite}
+@keyframes com-car{
+  0%{transform:translateX(-167px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}
+  15%,42%{transform:none;animation-timing-function:cubic-bezier(.333,0,.667,.333)}
+  57%{transform:translateX(200px)}
+  76%{transform:translateX(707px)}
+  76.01%,90%{transform:translateX(-389px)}
+  100%{transform:translateX(-167px)}
+}
+@keyframes com-wheel{
+  0%{transform:rotate(-638deg);animation-timing-function:cubic-bezier(.333,.667,.667,1)}
+  15%,42%{transform:rotate(0);animation-timing-function:cubic-bezier(.333,0,.667,.333)}
+  57%{transform:rotate(764deg)}
+  76%{transform:rotate(2700deg)}
+  76.01%,90%{transform:rotate(-1486deg)}
+  100%{transform:rotate(-638deg)}
+}
+.com-brake{fill:#FF7A5C;animation:com-brake 10s linear infinite}
+@keyframes com-brake{0%,2%{opacity:0}3%,41%{opacity:1}42%,100%{opacity:0}}
+
+.com-jog{animation:com-jog 10s linear infinite}
+.com-jog-body{animation:com-jog-body .5s ease-in-out infinite alternate}
+.com-limb{stroke-width:5;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 0}
+.com-limb.front{transform:rotate(24deg);animation:com-limb .5s ease-in-out infinite alternate}
+.com-limb.back{transform:rotate(-24deg);animation:com-limb .5s ease-in-out infinite alternate-reverse}
+/* Waits out of sight behind the guard house and steps out once the barrier is down again. */
+@keyframes com-jog{0%{transform:translateX(38px)}24%{transform:translateX(-212px)}24.01%,71%{transform:translateX(340px)}100%{transform:translateX(38px)}}
+@keyframes com-jog-body{50%{transform:translateY(-2.5px)}}
+@keyframes com-limb{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
+
+.com-cone{fill:#4CC9FF;opacity:.24}
+.com-camera{transform:rotate(-42deg);animation:com-camera 10s ease-in-out infinite}
+@keyframes com-camera{0%{transform:rotate(-26deg)}15%,42%{transform:rotate(-42deg)}58%{transform:rotate(-62deg)}78%{transform:rotate(-50deg)}92%,100%{transform:rotate(-26deg)}}
+.com-rec{fill:#F0603A;animation:home-beat 1.25s ease-in-out infinite}
+
+/* The arm crosses the road towards the viewer, so lifting it is a foreshortened swing sampled every 10-20 degrees. */
+.com-arm{transform:rotate(-87deg) scaleX(1.08);animation:com-arm 10s linear infinite}
+@keyframes com-arm{
+  0%,33%,70%,100%{transform:rotate(60.4deg) scaleX(1.01)}
+  35%,68%{transform:rotate(42deg) scaleX(.63)}
+  36%,67%{transform:rotate(21.7deg) scaleX(.47)}
+  37%,66%{transform:rotate(-12.4deg) scaleX(.39)}
+  38%,65%{transform:rotate(-46.5deg) scaleX(.47)}
+  39%,64%{transform:rotate(-66.8deg) scaleX(.63)}
+  41%,62%{transform:rotate(-87deg) scaleX(1.08)}
+}
+.com-go{fill:#3DDC97;animation:com-go 10s step-end infinite}
+@keyframes com-go{0%{opacity:0}31%{opacity:1}61%,100%{opacity:0}}
+
+.com-pass{transform-origin:157px 180px;animation:com-pass 10s ease-out infinite}
+@keyframes com-pass{0%,14%{opacity:0;transform:scale(.55)}18%,43%{opacity:1;transform:none}46%,100%{opacity:0;transform:translateY(-12px)}}
+.com-stem{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:1 8;stroke-linecap:round;animation:com-stem .9s linear infinite}
+@keyframes com-stem{to{stroke-dashoffset:18}}
+.com-scan{opacity:0;animation:com-scan 10s ease-in-out infinite}
+.com-scan-trail{fill:#1E6FFF;opacity:.16}
+@keyframes com-scan{0%,18%{opacity:0;transform:none}19%{opacity:1;transform:none}24%{transform:translateY(74px)}29.5%{opacity:1;transform:none}30.5%,100%{opacity:0;transform:none}}
+.com-granted{transform-box:fill-box;transform-origin:center;animation:com-granted 10s ease-out infinite}
+@keyframes com-granted{0%,30.5%{opacity:0;transform:scale(.8)}32%{opacity:1;transform:scale(1.07)}33.5%,50%{opacity:1;transform:none}51%,100%{opacity:0;transform:scale(.8)}}
+
+.com-ping{fill:none;stroke:var(--accent);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:com-ping 10s ease-out infinite}
+@keyframes com-ping{0%,31%{opacity:0;transform:scale(.4)}32%{opacity:1;transform:scale(.4)}37%{opacity:0;transform:scale(1.9)}37.1%{opacity:1;transform:scale(.4)}43%,100%{opacity:0;transform:scale(1.9)}}
+.com-signal{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:50 200;opacity:0;animation:com-signal 10s linear infinite}
+@keyframes com-signal{0%,32%{stroke-dashoffset:50;opacity:0}32.5%{opacity:1}38.5%{opacity:1}39%,100%{stroke-dashoffset:-100;opacity:0}}
+
+.com-banner{animation:com-banner 10s cubic-bezier(.2,.8,.3,1) infinite}
+@keyframes com-banner{0%,38%{opacity:0;transform:translateY(-22px)}39%{opacity:1}42%,84%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateY(-22px)}}
+.com-arrived{animation:com-arrived 10s linear infinite}
+@keyframes com-arrived{0%,42%{opacity:0}42.6%,89%{opacity:1}89.6%,100%{opacity:0}}
+.com-toggle-on{fill:#17A86B;animation:com-toggle-on 10s linear infinite}
+.com-knob{fill:#fff;animation:com-knob 10s ease-in-out infinite}
+@keyframes com-toggle-on{0%,50%{opacity:0}53%,88%{opacity:1}91%,100%{opacity:0}}
+@keyframes com-knob{0%,50%{transform:translateX(-14px)}53%,88%{transform:none}91%,100%{transform:translateX(-14px)}}

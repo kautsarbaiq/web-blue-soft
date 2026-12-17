@@ -1,0 +1,48 @@
+/* Technology Stack page — scoped under .ts-page. Reuses global .phero, .ribbon,
+   .cards/.card, .tech/.mq, .cta-s/.cta-box and .rv as-is; only new/page-specific
+   layout classes are defined here. */
+.ts-page .crumb{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.85rem;color:rgba(255,255,255,.65);margin-bottom:1.2rem}
+.ts-page .crumb a{transition:.2s}.ts-page .crumb a:hover{color:var(--accent-hi)}
+.ts-page .crumb .ic{width:.8em;height:.8em;opacity:.6}
+.ts-page .crumb b{color:#fff;font-weight:600}
+
+.ts-page .hstack{display:grid;gap:.9rem}
+.ts-page .hstack a{display:flex;gap:1rem;align-items:center;padding:1.1rem 1.3rem;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);transition:.3s}
+.ts-page .hstack a:hover{background:rgba(255,255,255,.13);transform:translateX(8px)}
+.ts-page .hstack .ibox{width:46px;height:46px;border-radius:14px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.ts-page .hstack b{display:block;line-height:1.25}.ts-page .hstack span{font-size:.84rem;color:rgba(255,255,255,.68)}
+@media(max-width:900px){.ts-page .phero .wrap{grid-template-columns:1fr}}
+
+.ts-page .pillar{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:start}
+.ts-page .pillar.flip{grid-template-columns:1.2fr .8fr}.ts-page .pillar.flip>.pl-info{order:2}
+.ts-page .pl-info{position:sticky;top:110px}
+.ts-page .pl-info .lead{margin-bottom:1.6rem}
+.ts-page .pl-info .ibig{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);margin-bottom:1.4rem;box-shadow:0 20px 40px -16px var(--accent);font-size:2rem}
+.ts-page .pl-info .ibig .ic{width:1em;height:1em}
+@media(max-width:980px){.ts-page .pillar,.ts-page .pillar.flip{grid-template-columns:1fr;gap:2.4rem}.ts-page .pillar.flip>.pl-info{order:0}.ts-page .pl-info{position:static}}
+
+.ts-page .chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.ts-page .chips span{padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:.8rem;font-weight:700;color:var(--muted);transition:.3s}
+.ts-page .chips span:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+.ts-page .fgl{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.ts-page .fc2{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:1.7rem 1.6rem;position:relative;overflow:hidden;transition:.4s}
+.ts-page .fc2:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:.4s}
+.ts-page .fc2:hover{transform:translateY(-8px);box-shadow:0 36px 56px -34px rgba(10,20,50,.45)}.ts-page .fc2:hover:before{transform:none}
+.ts-page .fc2 .ibox{width:54px;height:54px;border-radius:16px;background:var(--surface);color:var(--accent);display:grid;place-items:center;font-size:1.5rem;margin-bottom:1.1rem;transition:.4s}
+.ts-page .fc2:hover .ibox{background:var(--accent);color:var(--accent-ink);transform:rotate(-6deg)}
+.ts-page .fc2 h3{font-size:1.08rem;margin-bottom:.4rem}.ts-page .fc2 p{color:var(--muted);font-size:.9rem}
+.ts-page .fc2.full{grid-column:1/-1}
+@media(max-width:620px){.ts-page .fgl{grid-template-columns:1fr}}
+
+.ts-page .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.ts-page .pt{display:flex;gap:.9rem;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;transition:.3s}
+.ts-page .pt:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 26px 44px -30px rgba(10,20,50,.45)}
+.ts-page .pt .pn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-weight:800;font-size:.8rem;flex:none;transition:.3s}
+.ts-page .pt:hover .pn{background:var(--accent);color:var(--accent-ink)}
+.ts-page .pt b{display:block;font-size:.92rem;line-height:1.3}.ts-page .pt span{font-size:.76rem;color:var(--muted)}
+.ts-page .pgrid.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1100px){.ts-page .pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ts-page .pgrid,.ts-page .pgrid.two{grid-template-columns:1fr}}
+
+.ts-page .sub{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:1.8rem 0 .9rem}.ts-page .sub:first-child{margin-top:0}

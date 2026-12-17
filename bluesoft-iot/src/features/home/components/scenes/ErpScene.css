@@ -1,0 +1,85 @@
+/* One 10 s loop. 0-7% order arrives, 7-45% Sales > Inventory > Finance > dashboard,
+   53% custom module is switched on and docks at 64%, 94-99% everything returns. */
+.erp-drop,.erp-hop,.erp-slide,.erp-press,.erp-tag,.erp-gear,.erp-cursor,.erp-knob,.erp-carton,.erp-coin{transform-box:view-box;transform-origin:0 0}
+.erp-grid{fill:none;stroke:rgba(127,163,230,.2);stroke-width:1.5}
+
+.erp-label rect{fill:var(--ink)}.scn .erp-label text{fill:#fff;font-weight:600}
+.erp-label.warm rect{fill:#fff;stroke:#F08A1D;stroke-width:2}.scn .erp-label.warm text{fill:var(--ink)}
+.scn .erp-hub-text{font:700 35px var(--font-head);fill:#fff}
+.scn .erp-strong{font-weight:600}
+.scn .erp-heading{font-size:17px;font-weight:600}
+.scn .erp-small{font-size:14px;fill:var(--muted)}
+.scn .erp-value{font:700 22px var(--font-head)}
+.erp-hub-edge{fill:none;stroke:rgba(255,255,255,.45);stroke-width:2}
+.erp-slot{fill:#FFF3DF;stroke:#F08A1D;stroke-width:3;stroke-dasharray:10 6;animation:home-flow 1s linear infinite}
+.erp-slot-plus{fill:none;stroke:#F08A1D;stroke-width:5;stroke-linecap:round}
+
+/* Entrance, plays once */
+.erp-drop{animation:erp-drop .55s cubic-bezier(.3,1.35,.5,1) backwards;animation-delay:calc(var(--i)*.07s)}
+@keyframes erp-drop{from{transform:translateY(-60px);opacity:0}}
+
+/* Order story: the same beat, shifted 1.3 s (13%) per step */
+.erp-order{opacity:0;offset-path:path('M-60 96Q40 20 96 136');offset-rotate:0deg;animation:erp-order 10s infinite}
+@keyframes erp-order{0%{offset-distance:0%;opacity:1;animation-timing-function:cubic-bezier(.3,.1,.5,1)}7%{offset-distance:100%;opacity:1}9%,99%{offset-distance:100%;opacity:0}99.9%{offset-distance:0%;opacity:0}100%{offset-distance:0%;opacity:1}}
+.erp-press{animation:erp-press 10s var(--at) infinite}
+@keyframes erp-press{0%,6%{transform:none}8%{transform:translateY(7px)}11%{transform:translateY(-3px)}13%,100%{transform:none}}
+.erp-glow{fill:#B9D5FF;opacity:0;animation:erp-glow 10s var(--at) infinite}
+@keyframes erp-glow{0%,6%{opacity:0}8%,16%{opacity:1}24%,100%{opacity:0}}
+.erp-tag{filter:drop-shadow(0 3px 0 rgba(11,31,68,.14));animation:erp-tag 10s var(--at) infinite backwards}
+@keyframes erp-tag{0%,7%{opacity:0;transform:translateY(16px) scale(.8)}9.5%{opacity:1;transform:translateY(-3px) scale(1.03)}11%,30%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-8px)}}
+.erp-token{opacity:0;offset-rotate:0deg;animation:erp-token 10s var(--at,0s) infinite}
+@keyframes erp-token{0%,.5%{offset-distance:0%;opacity:0}1.5%{offset-distance:4%;opacity:1;animation-timing-function:ease-in-out}6.5%{offset-distance:100%;opacity:1}8%,100%{offset-distance:100%;opacity:0}}
+.erp-trail{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;opacity:0;animation:erp-trail 10s var(--at,0s) infinite}
+.erp-trail.warm{stroke:#F08A1D}
+@keyframes erp-trail{0%,1.5%{stroke-dashoffset:.98;opacity:0}1.6%{stroke-dashoffset:.96;opacity:.55;animation-timing-function:ease-in-out}6.5%{stroke-dashoffset:0;opacity:.55}13%,100%{stroke-dashoffset:0;opacity:0}}
+.erp-carton{opacity:0;animation:erp-carton 10s infinite}
+@keyframes erp-carton{0%,21%{opacity:1;transform:none}27%,94%{opacity:0;transform:translateY(-26px)}94.1%{opacity:0;transform:translateY(-16px)}98%,100%{opacity:1;transform:none}}
+.erp-coin{animation:erp-coin 10s infinite}
+@keyframes erp-coin{0%,33%{opacity:0;transform:translateY(-34px)}35%{opacity:1}38%,95%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
+
+/* Dashboard */
+.erp-live{fill:#17A86B;animation:home-beat 1.25s ease-in-out infinite}
+.erp-before{opacity:0}
+.erp-before.erp-k0{animation:erp-before0 10s infinite}.erp-after.erp-k0{animation:erp-after0 10s infinite}
+.erp-before.erp-k1{animation:erp-before1 10s infinite}.erp-after.erp-k1{animation:erp-after1 10s infinite}
+.erp-before.erp-k2{animation:erp-before2 10s infinite}.erp-after.erp-k2{animation:erp-after2 10s infinite}
+@keyframes erp-before0{0%,8%{opacity:1}9%,96%{opacity:0}96.2%,100%{opacity:1}}
+@keyframes erp-after0{0%,9%{opacity:0}10%,96%{opacity:1}96.2%,100%{opacity:0}}
+@keyframes erp-before1{0%,21%{opacity:1}22%,96%{opacity:0}96.2%,100%{opacity:1}}
+@keyframes erp-after1{0%,22%{opacity:0}23%,96%{opacity:1}96.2%,100%{opacity:0}}
+@keyframes erp-before2{0%,34%{opacity:1}35%,96%{opacity:0}96.2%,100%{opacity:1}}
+@keyframes erp-after2{0%,35%{opacity:0}36%,96%{opacity:1}96.2%,100%{opacity:0}}
+.erp-kpi-flash{fill:#A9CCFF;opacity:0;animation:erp-flash 10s infinite}
+.erp-kpi-flash.erp-k1{animation-delay:1.3s}.erp-kpi-flash.erp-k2{animation-delay:2.6s}
+@keyframes erp-flash{0%,7%{opacity:0}9%,13%{opacity:1}22%,100%{opacity:0}}
+.erp-bar,.erp-bar-custom{transform-box:fill-box;transform-origin:50% 100%}
+.erp-bar{fill:#7FB0FF;animation:erp-bar 10s calc(var(--i)*.09s) infinite backwards}
+@keyframes erp-bar{0%,45%{transform:scaleY(var(--low));animation-timing-function:cubic-bezier(.3,1.3,.5,1)}52%,93%{transform:none;animation-timing-function:ease-in-out}98%,100%{transform:scaleY(var(--low))}}
+.erp-bar-custom{fill:var(--accent2);animation:erp-bar-custom 10s infinite}
+@keyframes erp-bar-custom{0%,80%{transform:scaleY(.04);animation-timing-function:cubic-bezier(.3,1.2,.5,1)}86%,94%{transform:none}98%,100%{transform:scaleY(.04)}}
+.erp-line{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:erp-line 10s infinite}
+@keyframes erp-line{0%,46%{stroke-dashoffset:1;opacity:0}46.5%{opacity:1}47%{stroke-dashoffset:.98;animation-timing-function:ease-in-out}62%,94%{stroke-dashoffset:0;opacity:1}97%{stroke-dashoffset:0;opacity:0}97.1%,100%{stroke-dashoffset:1;opacity:0}}
+.erp-line-end{fill:#fff;stroke:var(--ink);stroke-width:3;animation:erp-line-end 10s infinite}
+@keyframes erp-line-end{0%,61%{opacity:0}63%,94%{opacity:1}97%,100%{opacity:0}}
+
+/* Customisation */
+.erp-track{fill:#17A86B}
+.erp-switch .erp-track{fill:#F08A1D}
+.erp-track-off{fill:#A9B8D3;opacity:0}
+.erp-switch .erp-track-off{animation:erp-track-off 10s infinite}
+.erp-switch .erp-knob{animation:erp-knob 10s infinite}
+@keyframes erp-track-off{0%,53%{opacity:1}55%,94%{opacity:0}96%,100%{opacity:1}}
+@keyframes erp-knob{0%,53%{transform:translateX(-20px)}55%,94%{transform:none}96%,100%{transform:translateX(-20px)}}
+.erp-cursor{opacity:0;animation:erp-cursor 10s infinite}
+@keyframes erp-cursor{0%,42%{opacity:0;transform:translate(34px,30px)}45%{opacity:1;transform:translate(26px,22px);animation-timing-function:ease-in-out}51%{opacity:1;transform:none}53%{opacity:1;transform:translateY(3px)}55%,59%{opacity:1;transform:none}63%,100%{opacity:0;transform:translate(12px,14px)}}
+.erp-slide{animation:erp-slide 10s infinite}
+@keyframes erp-slide{0%,54%{opacity:0;transform:translate(192px,60px)}55%{opacity:1;transform:translate(192px,60px);animation-timing-function:cubic-bezier(.4,0,.3,1)}61.5%{opacity:1;transform:translate(0,-22px);animation-timing-function:ease-in}64%{transform:translateY(4px)}66%,93%{opacity:1;transform:none}94.5%{opacity:1;transform:translate(0,-16px);animation-timing-function:ease-in}98.5%{opacity:1;transform:translate(192px,60px)}99%,100%{opacity:0;transform:translate(192px,60px)}}
+.erp-gear{animation:home-spin 10s linear infinite}
+.erp-hop{animation:erp-hop 10s calc(var(--i)*.06s) infinite}
+@keyframes erp-hop{0%,64.5%{transform:none}67%{transform:translateY(-12px)}69.5%{transform:translateY(2px)}71%,100%{transform:none}}
+.erp-ripple{fill:none;stroke:#FFB84D;stroke-width:5;opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:erp-ripple 10s infinite}
+@keyframes erp-ripple{0%,64%{transform:scale(.9);opacity:0}65%{opacity:.9;animation-timing-function:ease-out}74%,100%{transform:scale(1.75);opacity:0}}
+.erp-token.warm,.erp-trail.warm{--at:7.4s;animation-fill-mode:backwards}
+
+.erp-person{animation:erp-person 2.5s calc(var(--i)*-.8s) ease-in-out infinite}
+@keyframes erp-person{0%,60%,100%{transform:none}75%{transform:translateY(-5px)}88%{transform:translateY(1px)}}

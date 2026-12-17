@@ -1,0 +1,95 @@
+/* One 10s loop: 0-1s ask, 1-2.8s think, 2.8-6.8s act (one tool per second), 6.8-9.5s done, then reset. */
+.agt-shadow{fill:rgba(64,104,176,.16)}
+.agt-window{fill:#fff;stroke:#C5D5F2;stroke-width:1.5}
+.scn .agt-head{fill:#fff;font-size:17px;font-weight:600}
+.scn .agt-mine{fill:#fff;font-size:16px}
+.scn .agt-hint{fill:var(--muted);font-size:14px}
+.scn .agt-when{font-size:20px;font-weight:700}
+.scn .agt-ok{fill:#0F7A4D;font-size:16px;font-weight:600}
+.scn .agt-name{font-size:16px;font-weight:600}
+.scn .agt-status{font-size:14px;fill:var(--muted)}
+.scn .agt-status.busy{fill:var(--accent)}
+.scn .agt-status.done{fill:#0F7A4D}
+.agt-tick{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.agt-icon{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.agt-card{fill:#fff;stroke:#C5D5F2;stroke-width:1.5}
+.agt-card.busy{stroke:var(--accent);stroke-width:3}
+.agt-card.done{fill:#F4FCF8;stroke:#17A86B;stroke-width:3.4}
+.agt-confirm{fill:#F1FBF6;stroke:#17A86B;stroke-width:2}
+.agt-leaf{fill:#fff;stroke:#F3C4B7;stroke-width:1.5}
+.agt-leaf-tick{fill:none;stroke:#17A86B;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.agt-spinner{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;animation:home-spin .8s linear infinite}
+
+.agt-wire{fill:none;stroke:#B4C6E6;stroke-width:3;stroke-linecap:round}
+.agt-wire.busy{stroke:var(--accent);stroke-width:4;stroke-dasharray:1 1;animation:agt-draw 10s linear infinite}
+.agt-wire.done{stroke:#17A86B;stroke-width:4.6;animation:agt-complete 10s linear infinite}
+.agt-pulse{opacity:0;offset-rotate:0deg;fill:var(--accent)}
+.agt-request{animation:agt-request 10s ease-in-out infinite}
+.agt-call{animation:agt-call 10s linear infinite}
+.agt-reply{fill:#17A86B;animation:agt-reply 10s ease-in-out infinite}
+
+/* Hides the delayed per-tool states while they reset one by one, so all tools clear together. */
+.agt-run{animation:agt-run 10s linear infinite}
+.agt-busy{animation:agt-busy 10s linear infinite}
+.agt-complete{animation:agt-complete 10s linear infinite}
+.agt-bump{transform-box:fill-box;transform-origin:center;animation:agt-bump 10s ease-in-out infinite}
+
+.agt-ask{transform-box:fill-box;transform-origin:100% 100%;animation:agt-ask 10s cubic-bezier(.2,.8,.3,1) infinite}
+.agt-send{transform-box:fill-box;transform-origin:center;animation:agt-send 10s ease-out infinite}
+.agt-typing{opacity:0;animation:agt-typing 10s linear infinite}
+.agt-dot{fill:#5C82C4;animation:agt-dot 1s ease-in-out infinite}
+.agt-working{animation:agt-working 10s linear infinite}
+/* Off while the finished card fades out, so the two status texts never show through each other. */
+.agt-status.idle{animation:agt-idle 10s linear infinite}
+.agt-card-in{transform-box:fill-box;transform-origin:0 0;animation:agt-card-in 10s cubic-bezier(.2,.8,.3,1) infinite}
+.agt-sent{animation:agt-sent 10s ease-out infinite}
+
+.agt-orbit{fill:none;stroke:#9DB7E6;stroke-width:2;stroke-dasharray:5 7.57}
+.agt-think-ring{animation:agt-think-ring 10s ease-in-out infinite}
+.agt-core{animation:agt-core 10s ease-in-out infinite}
+.agt-core-done{animation:agt-done 10s linear infinite}
+.agt-eyes{opacity:0;animation:agt-eyes 10s step-end infinite}
+.agt-blink{transform-box:fill-box;transform-origin:center;animation:agt-blink 2.5s linear infinite}
+.agt-smile{fill:none;stroke:#3DDC97;stroke-width:3.2;stroke-linecap:round;animation:agt-smile 10s step-end infinite}
+.agt-plan{transform-box:fill-box;transform-origin:50% 100%;animation:agt-plan 10s cubic-bezier(.2,.8,.3,1) infinite}
+.agt-step{animation:agt-step 10s ease-out infinite}
+
+.scn text.agt-phase{fill:#fff;font-size:18px;font-weight:700}
+.agt-phase{opacity:0}
+.agt-phase-0{animation:agt-phase-0 10s linear infinite}
+.agt-phase-1{animation:agt-phase-1 10s linear infinite}
+.agt-phase-2{animation:agt-phase-2 10s linear infinite}
+.agt-phase-3{opacity:1;animation:agt-done 10s linear infinite}
+
+@keyframes agt-ask{0%{opacity:0;transform:translateY(26px) scale(.8)}4%,95%{opacity:1;transform:none}98.5%,100%{opacity:0;transform:none}}
+@keyframes agt-send{0%{transform:scale(.78)}5%,100%{transform:none}}
+@keyframes agt-request{0%,5%{offset-distance:0%;opacity:0}6%{opacity:1}11%{offset-distance:100%;opacity:1}12%,100%{offset-distance:100%;opacity:0}}
+@keyframes agt-typing{0%,9%{opacity:0}11%,69%{opacity:1}70%,100%{opacity:0}}
+@keyframes agt-dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+
+@keyframes agt-think-ring{0%,10%{transform:rotate(0)}28%{transform:rotate(540deg)}68%{transform:rotate(900deg)}100%{transform:rotate(1080deg)}}
+@keyframes agt-core{0%,10%{transform:none}12%{transform:scale(1.08)}15%{transform:none}19%{transform:rotate(-7deg)}24%{transform:rotate(7deg)}28%,66%{transform:none}69%{transform:scale(1.1)}73%,100%{transform:none}}
+@keyframes agt-blink{0%,90%,100%{transform:none}95%{transform:scaleY(.1)}}
+@keyframes agt-eyes{0%{opacity:1}67%{opacity:0}98%{opacity:1}}
+@keyframes agt-smile{0%{opacity:0}67%{opacity:1}98%{opacity:0}}
+@keyframes agt-plan{0%,13%{opacity:0;transform:translateY(14px) scale(.7)}17%,95%{opacity:1;transform:none}98.5%,100%{opacity:0;transform:none}}
+@keyframes agt-step{0%,16%{transform:scale(0)}19%,99%{transform:none}100%{transform:scale(0)}}
+
+@keyframes agt-run{0%,28%{opacity:0}29%,95%{opacity:1}98.5%,100%{opacity:0}}
+@keyframes agt-call{0%,27.5%{offset-distance:0%;opacity:0}28.5%{opacity:1}32%{offset-distance:100%;opacity:1}33%,100%{offset-distance:100%;opacity:0}}
+@keyframes agt-draw{0%,28%{stroke-dashoffset:1;opacity:0}28.1%{opacity:1}32%,100%{stroke-dashoffset:0;opacity:1}}
+/* Near-instant, so two status texts are never readable through each other. */
+@keyframes agt-busy{0%,32%{opacity:0}32.2%,100%{opacity:1}}
+@keyframes agt-complete{0%,37.5%{opacity:0}37.7%,100%{opacity:1}}
+@keyframes agt-bump{0%,31%{transform:none}33.5%{transform:scale(1.06)}37%{transform:scale(1.04)}42%,100%{transform:none}}
+
+@keyframes agt-reply{0%,67%{offset-distance:0%;opacity:0}68%{opacity:1}71%{offset-distance:100%;opacity:1}72%,100%{offset-distance:100%;opacity:0}}
+@keyframes agt-card-in{0%,70%{opacity:0;transform:translateY(14px) scale(.85)}74%,95%{opacity:1;transform:none}98.5%,100%{opacity:0;transform:none}}
+@keyframes agt-sent{0%,76%{opacity:0;transform:translateX(-10px)}79%,100%{opacity:1;transform:none}}
+
+@keyframes agt-phase-0{0%,10%{opacity:1}11%,98%{opacity:0}99.5%,100%{opacity:1}}
+@keyframes agt-phase-1{0%,10.5%{opacity:0}11.5%,27%{opacity:1}28%,100%{opacity:0}}
+@keyframes agt-phase-2{0%,27.5%{opacity:0}28.5%,67%{opacity:1}68%,100%{opacity:0}}
+@keyframes agt-done{0%,67.5%{opacity:0}68.5%,97%{opacity:1}98.5%,100%{opacity:0}}
+@keyframes agt-working{0%,28%{opacity:0}30%,100%{opacity:1}}
+@keyframes agt-idle{0%,66%{opacity:1}67%,98.5%{opacity:0}100%{opacity:1}}

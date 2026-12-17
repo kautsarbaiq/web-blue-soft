@@ -1,0 +1,179 @@
+/* One 10 s timeline (1% = 0.1 s) for the whole scene:
+     0 lift  5 reverse out  18 turn  27 drive  34 zone entry  45 lower  50 delivered
+     53 reverse  70 turn  77 back to the rack  93 forks under the next pallet
+   Base styles are the reduced-motion still: FL-07 has just entered the loading zone.
+   Floor positions are isometric: translate((x - y) * .866, (x + y) * .5). */
+.wh{--wh-loop:10s linear infinite}
+.wh-shadow{fill:rgba(11,31,68,.13)}
+
+/* ---- FL-07 ---- */
+.wh-drive{transform:translate(84.0px,243.5px);animation:wh-drive var(--wh-loop)}
+.wh-turn{transform:translateX(-3000px);animation:wh-turn 10s step-end infinite}
+.wh-forks{transform:translateY(-8px);animation:wh-forks 10s ease-in-out infinite}
+.wh-load{animation:wh-load 10s step-end infinite}
+.wh-racked{opacity:0;animation:wh-racked var(--wh-loop)}
+.wh-post{opacity:0;animation:wh-post 10s step-end infinite}
+.wh-dropped{opacity:0;animation:wh-dropped var(--wh-loop)}
+.wh-check{transform-box:fill-box;transform-origin:center;animation:wh-check var(--wh-loop)}
+.wh-check circle{fill:#17A86B;stroke:#fff;stroke-width:3}
+.wh-check path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+@keyframes wh-drive{
+  0%,5%{transform:translate(110.8px,132.0px);animation-timing-function:cubic-bezier(.45,0,.75,.63)}
+  18%{transform:translate(35.5px,175.5px)}
+  18.64%{transform:translate(29.7px,178.4px)}
+  19.29%{transform:translate(23.1px,180.7px)}
+  19.96%{transform:translate(16.0px,182.4px)}
+  20.66%{transform:translate(8.5px,183.4px)}
+  21.4%{transform:translate(0.9px,183.8px)}
+  22.19%{transform:translate(-6.8px,183.4px)}
+  23.03%{transform:translate(-14.3px,182.4px)}
+  23.94%{transform:translate(-21.4px,180.7px)}
+  24.93%{transform:translate(-27.9px,178.4px)}
+  26%{transform:translate(-33.8px,175.5px)}
+  27%{transform:translate(-33.8px,175.5px);animation-timing-function:cubic-bezier(.4,0,.3,1)}
+  45%,53%{transform:translate(84.0px,243.5px);animation-timing-function:cubic-bezier(.5,0,.4,1)}
+  68%{transform:translate(-33.8px,175.5px)}
+  70%{transform:translate(-33.8px,175.5px)}
+  70.94%{transform:translate(-27.9px,178.4px)}
+  71.8%{transform:translate(-21.4px,180.7px)}
+  72.6%{transform:translate(-14.3px,182.4px)}
+  73.34%{transform:translate(-6.8px,183.4px)}
+  74.03%{transform:translate(0.9px,183.8px)}
+  74.67%{transform:translate(8.5px,183.4px)}
+  75.28%{transform:translate(16.0px,182.4px)}
+  75.87%{transform:translate(23.1px,180.7px)}
+  76.44%{transform:translate(29.7px,178.4px)}
+  77%{transform:translate(35.5px,175.5px);animation-timing-function:cubic-bezier(.2,.42,.5,1)}
+  93%,100%{transform:translate(110.8px,132.0px)}
+}
+/* Must step at the same moments as the turns in wh-drive */
+@keyframes wh-turn{
+  0%{transform:translateX(0)}
+  18%{transform:translateX(0px)}
+  18.64%{transform:translateX(-300px)}
+  19.29%{transform:translateX(-600px)}
+  19.96%{transform:translateX(-900px)}
+  20.66%{transform:translateX(-1200px)}
+  21.4%{transform:translateX(-1500px)}
+  22.19%{transform:translateX(-1800px)}
+  23.03%{transform:translateX(-2100px)}
+  23.94%{transform:translateX(-2400px)}
+  24.93%{transform:translateX(-2700px)}
+  26%{transform:translateX(-3000px)}
+  70%{transform:translateX(-3000px)}
+  70.94%{transform:translateX(-2700px)}
+  71.8%{transform:translateX(-2400px)}
+  72.6%{transform:translateX(-2100px)}
+  73.34%{transform:translateX(-1800px)}
+  74.03%{transform:translateX(-1500px)}
+  74.67%{transform:translateX(-1200px)}
+  75.28%{transform:translateX(-900px)}
+  75.87%{transform:translateX(-600px)}
+  76.44%{transform:translateX(-300px)}
+  77%{transform:translateX(0px)}
+  100%{transform:translateX(0)}
+}
+@keyframes wh-forks{0%{transform:translateY(-56px)}4%,8%{transform:translateY(-60px)}20%,45%{transform:translateY(-8px)}50%,66%{transform:translateY(0)}80%,100%{transform:translateY(-56px)}}
+@keyframes wh-load{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes wh-racked{0%,32%{opacity:0;transform:translateY(-10px)}36%,99.99%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes wh-post{0%{opacity:1}11%,100%{opacity:0}}
+@keyframes wh-dropped{0%,49.99%{opacity:0}50%,86%{opacity:1}91%,100%{opacity:0}}
+@keyframes wh-check{0%,50%{transform:scale(0)}53%{transform:scale(1.18)}55%,100%{transform:none}}
+
+/* ---- FL-03 ---- */
+.wh-shuttle{transform:translate(-116.0px,133.0px);animation:wh-shuttle var(--wh-loop)}
+.wh-shuttle-forks{transform:translateY(-8px);animation:wh-shuttle-forks 10s ease-in-out infinite}
+@keyframes wh-shuttle{
+  0%{transform:translate(-72.7px,108.0px);animation-timing-function:cubic-bezier(.3,.5,.5,1)}
+  13%,75%{transform:translate(-116.0px,133.0px);animation-timing-function:cubic-bezier(.45,0,.5,1)}
+  89%,91%{transform:translate(-25.1px,80.5px);animation-timing-function:cubic-bezier(.5,0,.7,.5)}
+  100%{transform:translate(-72.7px,108.0px)}
+}
+@keyframes wh-shuttle-forks{0%,12%{transform:translateY(-10px)}18%,68%{transform:translateY(0)}74%,100%{transform:translateY(-10px)}}
+
+/* ---- zone and trail ---- */
+.wh-zone{fill:#E4F5FF;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:9 6}
+.wh-zone-hit{fill:rgba(61,220,151,.32);stroke:#17A86B;stroke-width:3;animation:wh-zone-hit var(--wh-loop)}
+.wh-ring{fill:none;stroke:#17A86B;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:wh-ring var(--wh-loop)}
+.wh-ring.late{animation-name:wh-ring-late}
+.scn .wh-zone-name{font-size:16.5px;font-weight:700;fill:#123F91}
+.wh-plan{fill:none;stroke:#A9C0EA;stroke-width:3;stroke-dasharray:2 8;stroke-linecap:round}
+.wh-trail{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;animation:wh-trail var(--wh-loop)}
+@keyframes wh-zone-hit{0%,33%{opacity:0}35%{opacity:1}40%{opacity:.45}45%{opacity:1}58%{opacity:.8}66%,100%{opacity:0}}
+@keyframes wh-ring{0%,34%{opacity:0;transform:none}35%{opacity:.9;transform:none}43%,100%{opacity:0;transform:scale(1.3)}}
+@keyframes wh-ring-late{0%,39%{opacity:0;transform:none}40%{opacity:.9;transform:none}48%,100%{opacity:0;transform:scale(1.3)}}
+@keyframes wh-trail{
+  0%,5%{stroke-dashoffset:100;opacity:1;animation-timing-function:cubic-bezier(.45,0,.75,.63)}
+  18%{stroke-dashoffset:70.5}
+  18.64%{stroke-dashoffset:68.3}
+  19.29%{stroke-dashoffset:65.9}
+  19.96%{stroke-dashoffset:63.5}
+  20.66%{stroke-dashoffset:60.9}
+  21.4%{stroke-dashoffset:58.3}
+  22.19%{stroke-dashoffset:55.7}
+  23.03%{stroke-dashoffset:53.1}
+  23.94%{stroke-dashoffset:50.7}
+  24.93%{stroke-dashoffset:48.3}
+  26%{stroke-dashoffset:46.1}
+  27%{stroke-dashoffset:46.1;animation-timing-function:cubic-bezier(.4,0,.3,1)}
+  45%,60%{stroke-dashoffset:0;opacity:1}72%{stroke-dashoffset:0;opacity:0}99.9%{stroke-dashoffset:100;opacity:0}100%{stroke-dashoffset:100;opacity:1}
+}
+
+/* ---- tags ---- */
+.wh-tag{fill:var(--ink)}
+.wh-stem{stroke:var(--ink);stroke-width:2.5}
+.scn .wh-tag-id{font-size:18px;font-weight:700;fill:#fff}
+.scn .wh-tag-state{font-size:17px;font-weight:500;fill:#C6D8FA}
+.wh-dot{fill:#3DDC97;animation:home-beat 1.25s ease-in-out infinite}
+.wh-dot.wh-dot-03{fill:#FFB84D;animation:wh-dot-03 10s step-end infinite}
+@keyframes wh-dot-03{0%{fill:#3DDC97}13%{fill:#FFB84D}75%,100%{fill:#3DDC97}}
+
+/* ---- cards ---- */
+.wh-card{fill:#fff;stroke:#C5D5F2}
+.wh-rule{stroke:#E1EAF8}
+.scn .wh-event{font-size:16px;font-weight:600}
+.scn .wh-label{font-size:14px;fill:var(--muted)}
+.scn .wh-value{font-size:18px;font-weight:700}
+.wh-mark{fill:var(--accent)}
+.wh-mark-ok{fill:#17A86B;animation:wh-mark-ok 10s step-end infinite}
+.wh-track{fill:#E1EAF8}
+.wh-score-bar{fill:#17A86B;transform-box:fill-box;transform-origin:left;animation:wh-score-bar 10s ease-in-out infinite}
+.wh-progress{fill:var(--accent);transform-box:fill-box;transform-origin:left;transform:scaleX(.42);animation:wh-progress var(--wh-loop)}
+.wh-knob{fill:#fff;stroke:var(--accent);stroke-width:4;transform:translateX(53px);animation:wh-knob var(--wh-loop)}
+@keyframes wh-mark-ok{0%{opacity:0}34%{opacity:1}66%,100%{opacity:0}}
+@keyframes wh-score-bar{0%,34%{transform:scaleX(.9)}42%,94%{transform:none}100%{transform:scaleX(.9)}}
+@keyframes wh-progress{0%{transform:scaleX(0);opacity:1}93%{transform:none;opacity:1}97%{transform:none;opacity:0}97.01%{transform:scaleX(0);opacity:0}100%{transform:scaleX(0);opacity:1}}
+@keyframes wh-knob{0%{transform:none;opacity:1}93%{transform:translateX(126px);opacity:1}96%{transform:translateX(126px);opacity:0}96.01%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+
+/* ---- wording that changes with the story ---- */
+.wh-ev-pick,.wh-ev-route,.wh-ev-done,.wh-ev-back,.wh-07-pick,.wh-07-drop,.wh-03-moving,.wh-v0,.wh-v8,.wh-score-before{opacity:0}
+.wh-ev-pick{animation:wh-ev-pick 10s linear infinite}
+.wh-ev-route{animation:wh-ev-route 10s linear infinite}
+.wh-ev-zone{animation:wh-ev-zone 10s linear infinite}
+.wh-ev-done{animation:wh-ev-done 10s linear infinite}
+.wh-ev-back{animation:wh-ev-back 10s linear infinite}
+.wh-07-pick{animation:wh-07-pick 10s step-end infinite}
+.wh-07-moving{animation:wh-07-moving 10s step-end infinite}
+.wh-07-drop{animation:wh-07-drop 10s step-end infinite}
+.wh-03-moving{animation:wh-03-moving 10s step-end infinite}
+.wh-03-idle{animation:wh-03-idle 10s step-end infinite}
+.wh-v0{animation:wh-v0 10s step-end infinite}
+.wh-v4{animation:wh-v4 10s step-end infinite}
+.wh-v8{animation:wh-v8 10s step-end infinite}
+.wh-score-before{animation:wh-score-before 10s step-end infinite}
+.wh-score-after{animation:wh-score-after 10s step-end infinite}
+@keyframes wh-ev-pick{0%,4.8%{opacity:1;transform:none}5%,93.9%{opacity:0;transform:translateY(5px)}94.6%,100%{opacity:1;transform:none}}
+@keyframes wh-ev-route{0%,4.9%{opacity:0;transform:translateY(5px)}5.6%,33.8%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(5px)}}
+@keyframes wh-ev-zone{0%,33.9%{opacity:0;transform:translateY(5px)}34.6%,49.8%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(5px)}}
+@keyframes wh-ev-done{0%,49.9%{opacity:0;transform:translateY(5px)}50.6%,65.8%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(5px)}}
+@keyframes wh-ev-back{0%,65.9%{opacity:0;transform:translateY(5px)}66.6%,93.8%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(5px)}}
+@keyframes wh-07-pick{0%{opacity:1}5%{opacity:0}93%{opacity:1}100%{opacity:1}}
+@keyframes wh-07-moving{0%{opacity:0}5%{opacity:1}45%{opacity:0}53%{opacity:1}93%{opacity:0}100%{opacity:0}}
+@keyframes wh-07-drop{0%{opacity:0}45%{opacity:1}53%{opacity:0}100%{opacity:0}}
+@keyframes wh-03-moving{0%{opacity:1}13%{opacity:0}75%{opacity:1}100%{opacity:1}}
+@keyframes wh-03-idle{0%{opacity:0}13%{opacity:1}75%{opacity:0}100%{opacity:0}}
+@keyframes wh-v0{0%{opacity:1}5%{opacity:0}45%{opacity:1}53%{opacity:0}93%{opacity:1}100%{opacity:1}}
+@keyframes wh-v4{0%{opacity:0}5%{opacity:1}27%{opacity:0}36%{opacity:1}45%{opacity:0}53%{opacity:1}93%{opacity:0}100%{opacity:0}}
+@keyframes wh-v8{0%{opacity:0}27%{opacity:1}36%{opacity:0}100%{opacity:0}}
+@keyframes wh-score-before{0%{opacity:1}36%{opacity:0}97%{opacity:1}100%{opacity:1}}
+@keyframes wh-score-after{0%{opacity:0}36%{opacity:1}97%{opacity:0}100%{opacity:0}}

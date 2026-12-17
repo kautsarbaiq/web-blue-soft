@@ -1,0 +1,433 @@
+/* ---- Support page (scoped under .support-page to avoid colliding with other pages' .phero/.faq/etc.) ---- */
+.support-page .phero {
+  position: relative;
+  background: linear-gradient(120deg, var(--hero1), var(--hero2));
+  color: #fff;
+  overflow: hidden;
+  padding: 90px 0 120px;
+}
+.support-page .phero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%);
+}
+.support-page .phero .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+}
+.support-page .phero .b1 {
+  width: 380px;
+  height: 380px;
+  background: var(--accent);
+  top: -120px;
+  right: 8%;
+}
+.support-page .phero .b2 {
+  width: 300px;
+  height: 300px;
+  background: var(--accent2);
+  bottom: -140px;
+  left: -60px;
+  opacity: 0.2;
+}
+.support-page .phero .wrap {
+  display: block;
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  text-align: center;
+}
+.support-page .crumbs {
+  display: inline-flex;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1.2rem;
+}
+.support-page .crumbs a:hover {
+  color: var(--accent-hi);
+}
+.support-page .phero h1 {
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  margin-bottom: 1.1rem;
+}
+.support-page .phero h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--accent-hi), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.support-page .phero p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.06rem;
+  max-width: 620px;
+  margin: 0 auto 2rem;
+}
+.support-page .sbar {
+  display: flex;
+  max-width: 620px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 0.4rem;
+  backdrop-filter: blur(8px);
+}
+.support-page .sbar input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: #fff;
+  padding: 0 1.3rem;
+  font: inherit;
+}
+.support-page .sbar input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+.support-page .sbar button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  transition: 0.3s;
+}
+.support-page .sbar button:hover {
+  transform: scale(1.08);
+}
+.support-page .chan {
+  position: relative;
+  z-index: 6;
+  margin-top: -62px;
+}
+.support-page .chan .cards {
+  margin-top: 0;
+  grid-template-columns: repeat(4, 1fr);
+}
+.support-page .chan .card {
+  padding: 1.8rem 1.5rem;
+  box-shadow: 0 30px 60px -40px rgba(10, 20, 50, 0.45);
+}
+.support-page .chan .card .ibox {
+  width: 56px;
+  height: 56px;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+.support-page .chan .card h3 {
+  font-size: 1.1rem;
+}
+.support-page .chan .card p {
+  font-size: 0.88rem;
+  margin-bottom: 0.8rem;
+}
+@media (max-width: 1080px) {
+  .support-page .chan .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .support-page .chan .cards {
+    grid-template-columns: 1fr;
+  }
+}
+.support-page .plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+  margin-top: 3.4rem;
+  align-items: stretch;
+}
+.support-page .plan {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 2.2rem 2rem;
+  position: relative;
+  transition: 0.4s;
+  display: flex;
+  flex-direction: column;
+}
+.support-page .plan:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 40px 60px -34px rgba(10, 20, 50, 0.45);
+}
+.support-page .plan.pop {
+  background: linear-gradient(160deg, var(--hero1), var(--hero2));
+  color: #fff;
+  border-color: transparent;
+}
+.support-page .plan.pop .tagp {
+  position: absolute;
+  right: 1.4rem;
+  top: 1.2rem;
+  background: var(--accent2);
+  color: #0b132b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+}
+.support-page .plan h3 {
+  font-size: 1.3rem;
+}
+.support-page .plan .sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.3rem 0 1.2rem;
+}
+.support-page .plan.pop .sub {
+  color: rgba(255, 255, 255, 0.7);
+}
+.support-page .plan ul {
+  margin-bottom: 1.8rem;
+  flex: 1;
+}
+.support-page .plan li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-size: 0.93rem;
+  margin-bottom: 0.7rem;
+}
+.support-page .plan li .ic {
+  width: 22px;
+  height: 22px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  margin-top: 2px;
+}
+.support-page .plan .btn {
+  justify-content: center;
+}
+.support-page .plan:not(.pop) .btn {
+  background: var(--surface);
+  color: var(--ink);
+}
+.support-page .plan:not(.pop) .btn:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+@media (max-width: 980px) {
+  .support-page .plans {
+    grid-template-columns: 1fr;
+  }
+}
+.support-page .tkt {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.support-page .form {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 2.4rem;
+  box-shadow: 0 50px 80px -50px rgba(10, 20, 50, 0.5);
+}
+.support-page .form .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.support-page .form label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+}
+.support-page .form .fld {
+  margin-bottom: 1.1rem;
+}
+.support-page .form input,
+.support-page .form select,
+.support-page .form textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  outline: 0;
+  transition: 0.25s;
+}
+.support-page .form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+.support-page .form input:focus,
+.support-page .form select:focus,
+.support-page .form textarea:focus {
+  border-color: var(--accent);
+  background: var(--bg);
+  box-shadow: 0 0 0 4px rgba(30, 111, 255, 0.12);
+}
+.support-page .form .btn {
+  border: 0;
+}
+.support-page .ok {
+  display: none;
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.support-page .ok.on {
+  display: block;
+}
+.support-page .ok.on.error {
+  background: rgba(255, 107, 107, 0.1);
+  border-color: rgba(255, 107, 107, 0.5);
+}
+.support-page .sla {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.support-page .sla .f {
+  display: flex;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: 0.3s;
+}
+.support-page .sla .f:hover {
+  transform: translateX(8px);
+}
+.support-page .sla .ibox {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.support-page .sla b {
+  display: block;
+}
+.support-page .sla span {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+@media (max-width: 980px) {
+  .support-page .tkt {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .support-page .form .row {
+    grid-template-columns: 1fr;
+  }
+}
+.support-page .faq {
+  max-width: 860px;
+  margin: 3rem auto 0;
+}
+.support-page .faq details {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  margin-bottom: 0.9rem;
+  transition: 0.3s;
+}
+.support-page .faq details[open] {
+  border-color: var(--accent);
+  box-shadow: 0 24px 40px -30px rgba(10, 20, 50, 0.45);
+}
+.support-page .faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.2rem 1.5rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.support-page .faq summary::-webkit-details-marker {
+  display: none;
+}
+.support-page .faq summary .ic {
+  color: var(--accent);
+  transition: 0.3s;
+}
+.support-page .faq details[open] summary .ic {
+  transform: rotate(180deg);
+}
+.support-page .faq details p {
+  padding: 0 1.5rem 1.3rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.support-page .status {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  margin-top: 3rem;
+}
+.support-page .sv {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 1.4rem;
+  transition: 0.3s;
+}
+.support-page .sv:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-6px);
+}
+.support-page .sv b {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.98rem;
+}
+.support-page .sv i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.18);
+}
+.support-page .sv span {
+  display: block;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+}
+@media (max-width: 980px) {
+  .support-page .status {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .support-page .status {
+    grid-template-columns: 1fr;
+  }
+}

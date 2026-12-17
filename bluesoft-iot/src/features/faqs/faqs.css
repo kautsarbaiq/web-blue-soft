@@ -1,0 +1,507 @@
+/* ===== FAQs page — scoped overrides + page-specific classes under .faqs-page ===== */
+
+/* The global `.phero` (index.css) is a two-column hero grid. This page's hero is
+   single-column and centered, so override the layout pieces instead of the bare class. */
+.faqs-page .phero {
+  padding: 84px 0 120px;
+  text-align: center;
+}
+.faqs-page .phero:before {
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+}
+.faqs-page .phero .b1 {
+  top: -160px;
+  right: 8%;
+}
+.faqs-page .phero .b2 {
+  bottom: -160px;
+  left: -60px;
+}
+.faqs-page .phero .wrap {
+  display: block;
+  position: relative;
+  z-index: 2;
+  padding: 0;
+}
+.faqs-page .phero h1 {
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  margin: 1.3rem 0 1.1rem;
+}
+.faqs-page .phero p {
+  max-width: 620px;
+  margin: 0 auto 2.2rem;
+}
+
+/* New breadcrumb pill (distinct from the global plural `.crumbs`) */
+.faqs-page .crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.82rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+.faqs-page .crumb a {
+  color: rgba(255, 255, 255, 0.75);
+  transition: 0.2s;
+}
+.faqs-page .crumb a:hover {
+  color: var(--accent-hi);
+}
+.faqs-page .crumb i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-hi);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+/* Hero search bar */
+.faqs-page .fsearch {
+  display: flex;
+  align-items: center;
+  max-width: 640px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 0.4rem 0.4rem 0.4rem 1.4rem;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+.faqs-page .fsearch:focus-within {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--accent-hi);
+  box-shadow: 0 0 0 5px rgba(95, 162, 255, 0.18);
+}
+.faqs-page .fsearch .ic {
+  width: 1.3em;
+  height: 1.3em;
+  color: var(--accent-hi);
+}
+.faqs-page .fsearch input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: #fff;
+  font: inherit;
+  padding: 0.75rem 1rem;
+}
+.faqs-page .fsearch input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+.faqs-page .fsearch button {
+  padding: 0.75rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: 0.3s;
+  display: none;
+}
+.faqs-page .fsearch.has button {
+  display: block;
+}
+.faqs-page .fsearch button:hover {
+  background: #fff;
+  color: #0b1f44;
+}
+
+/* Stats ribbon: override the global 4-column grid down to 3 columns */
+.faqs-page .ribbon.faq-r {
+  margin-top: -52px;
+}
+.faqs-page .ribbon.faq-r .grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.faqs-page .ribbon.faq-r .st:nth-child(3) {
+  border-right: 0;
+}
+@media (max-width: 900px) {
+  .faqs-page .ribbon.faq-r .grid {
+    grid-template-columns: 1fr;
+  }
+  .faqs-page .ribbon.faq-r .st {
+    border-right: 0;
+  }
+}
+
+/* Layout */
+.faqs-page .faqs {
+  padding: 80px 0 100px;
+}
+.faqs-page .faq-lay {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 3.4rem;
+  align-items: start;
+}
+.faqs-page .faq-lay > * {
+  min-width: 0;
+}
+
+/* Sidebar: reuse the global `.side` (sticky, display:grid), just adjust the sticky offset */
+.faqs-page .side {
+  top: 104px;
+}
+.faqs-page .side h6 {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+/* Category chip filter: override the global `.chips` (horizontal, centered) into a vertical list */
+.faqs-page .chips {
+  display: grid;
+  gap: 0.4rem;
+}
+.faqs-page .chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  text-align: left;
+  padding: 0.8rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: 0.25s;
+}
+.faqs-page .chip b {
+  min-width: 28px;
+  height: 24px;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.75rem;
+  display: grid;
+  place-items: center;
+  transition: 0.25s;
+}
+.faqs-page .chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateX(4px);
+}
+.faqs-page .chip.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 12px 26px -12px var(--accent);
+}
+.faqs-page .chip.on b {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.faqs-page .side .help {
+  margin-top: 1.6rem;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--hero1), var(--hero2));
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.faqs-page .side .help:after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 26px solid rgba(255, 255, 255, 0.08);
+}
+.faqs-page .side .help b {
+  display: block;
+  font-size: 1.02rem;
+  margin-bottom: 0.3rem;
+  position: relative;
+}
+.faqs-page .side .help span {
+  display: block;
+  font-size: 0.84rem;
+  opacity: 0.78;
+  margin-bottom: 1rem;
+  position: relative;
+}
+.faqs-page .side .help a {
+  position: relative;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--accent-hi);
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+/* Toolbar + groups */
+.faqs-page .tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.faqs-page .tools button {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+.faqs-page .tools button:hover {
+  text-decoration: underline;
+}
+.faqs-page .tools button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  text-decoration: none;
+}
+
+.faqs-page .fgroup {
+  margin-bottom: 2.8rem;
+  scroll-margin-top: 110px;
+}
+.faqs-page .ghead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+.faqs-page .ghead h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.faqs-page .gico {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  flex: none;
+  transition: 0.3s;
+}
+.faqs-page .fgroup:hover .gico {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: rotate(-6deg);
+}
+.faqs-page .gct {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Accordion items */
+.faqs-page .qa {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin-bottom: 0.9rem;
+  position: relative;
+  overflow: hidden;
+  transition: 0.35s;
+}
+.faqs-page .qa:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: 0.4s;
+}
+.faqs-page .qa:hover {
+  box-shadow: 0 30px 50px -36px rgba(10, 20, 50, 0.5);
+  border-color: #cfd9ec;
+}
+.faqs-page .qa.open {
+  border-color: var(--accent);
+  box-shadow: 0 36px 56px -36px rgba(30, 111, 255, 0.45);
+}
+.faqs-page .qa.open:before {
+  transform: none;
+}
+.faqs-page .qa h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.faqs-page .q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: left;
+  padding: 1.3rem 1.5rem;
+  line-height: 1.45;
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+.faqs-page .q:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 20px;
+}
+.faqs-page .qn {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  min-width: 26px;
+}
+.faqs-page .qt {
+  flex: 1;
+}
+.faqs-page .qi {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: 0.35s;
+}
+.faqs-page .qi .ic {
+  width: 1em;
+  height: 1em;
+}
+.faqs-page .qa:hover .qi {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.faqs-page .qa.open .qi {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: rotate(135deg);
+}
+.faqs-page .a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.faqs-page .a > div {
+  overflow: hidden;
+}
+.faqs-page .qa.open .a {
+  grid-template-rows: 1fr;
+}
+.faqs-page .a p {
+  color: var(--muted);
+  padding: 0 1.5rem 1.5rem calc(1.5rem + 26px + 1.1rem);
+  max-width: 760px;
+}
+.faqs-page mark.hl {
+  background: rgba(255, 184, 77, 0.35);
+  color: inherit;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+/* Empty state */
+.faqs-page .none {
+  text-align: center;
+  padding: 3.4rem 2rem;
+  border: 1px dashed var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+}
+.faqs-page .none .ibox {
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  margin: 0 auto 1.2rem;
+}
+.faqs-page .none h3 {
+  margin-bottom: 0.4rem;
+}
+.faqs-page .none p {
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+
+/* "We're Here to Help" cards grid (children reuse the global .card as-is) */
+.faqs-page .hcards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+  margin-top: 3.4rem;
+  text-align: left;
+}
+.faqs-page .hcards .card .more {
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 980px) {
+  .faqs-page .faq-lay {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .faqs-page .side {
+    position: static;
+  }
+  .faqs-page .chips {
+    display: flex;
+    overflow: auto;
+    padding-bottom: 0.4rem;
+    gap: 0.5rem;
+    scrollbar-width: thin;
+  }
+  .faqs-page .chip {
+    white-space: nowrap;
+    flex: none;
+  }
+  .faqs-page .chip:hover {
+    transform: none;
+  }
+  .faqs-page .side .help {
+    display: none;
+  }
+  .faqs-page .hcards {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .faqs-page .q {
+    padding: 1.1rem;
+    gap: 0.8rem;
+  }
+  .faqs-page .a p {
+    padding: 0 1.1rem 1.2rem;
+  }
+  .faqs-page .gct {
+    display: none;
+  }
+  .faqs-page .qn {
+    display: none;
+  }
+}

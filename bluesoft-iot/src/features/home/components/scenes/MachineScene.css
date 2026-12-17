@@ -1,0 +1,114 @@
+/* One 9s timeline: 0-38% healthy, 38-61% warning, 61-75.5% service, then healthy again.
+   The press works in steps of 12.5% (strike, then move the belt one pitch) and skips
+   the step at 62.5% while it is serviced. Base styles show the warning, which is what
+   reduced motion gets as its still. */
+.mch{--loop:9s}
+.mch .mch-title{font-size:16px;font-weight:650}
+.mch .mch-note{font-size:14px;font-weight:500;fill:var(--muted)}
+.mch .mch-title.warm,.mch .mch-note.warm{fill:#A04F00}
+.mch .light.mch-title{fill:#fff}
+.mch .light.mch-note{fill:#C9DAFA}
+.mch-window{fill:rgba(255,255,255,.45);stroke:#CBDAF4;stroke-width:4}
+
+/* ---- states ---- */
+.mch-healthy{opacity:0;animation:mch-healthy var(--loop) linear infinite}
+.mch-alerting{animation:mch-alerting var(--loop) linear infinite}
+.mch-service{opacity:0;animation:mch-service var(--loop) linear infinite}
+/* Readings share one spot, so they swap at once instead of cross-fading into each other */
+.mch-title.mch-healthy,.mch-title.mch-alerting{animation-timing-function:step-end}
+@keyframes mch-healthy{0%,38%{opacity:1}39%,75.5%{opacity:0}77%,100%{opacity:1}}
+@keyframes mch-alerting{0%,38%{opacity:0}39%,75.5%{opacity:1}77%,100%{opacity:0}}
+@keyframes mch-service{0%,62%{opacity:0}63.5%,74%{opacity:1}75%,100%{opacity:0}}
+
+/* ---- press and conveyor ---- */
+.mch-index{animation:mch-index var(--loop) infinite}
+.mch-roller{animation:mch-roller var(--loop) infinite}
+.mch-ram{animation:mch-ram var(--loop) infinite}
+.mch-before{animation:mch-before var(--loop) step-end infinite}
+.mch-after{opacity:0;animation:mch-after var(--loop) step-end infinite}
+.mch-strike{opacity:0;fill:none;stroke:#F08A1D;stroke-width:4;stroke-linecap:round;animation:mch-strike var(--loop) linear infinite}
+@keyframes mch-index{
+  0%,62.5%,100%,6.2%,18.7%,31.2%,43.7%,56.2%,81.2%,93.7%,12.5%,25%,37.5%,50%,87.5%{transform:none;animation-timing-function:cubic-bezier(.45,0,.3,1)}
+  12.2%,24.7%,37.2%,49.7%,62.2%,87.2%,99.7%{transform:translateX(104px);animation-timing-function:step-end}
+}
+@keyframes mch-roller{
+  0%,62.5%,100%,6.2%,18.7%,31.2%,43.7%,56.2%,81.2%,93.7%,12.5%,25%,37.5%,50%,87.5%{transform:none;animation-timing-function:cubic-bezier(.45,0,.3,1)}
+  12.2%,24.7%,37.2%,49.7%,62.2%,87.2%,99.7%{transform:rotate(360deg);animation-timing-function:step-end}
+}
+@keyframes mch-ram{
+  0%,12.5%,25%,37.5%,50%,75%,87.5%,100%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.6)}
+  2.6%,15.1%,27.6%,40.1%,52.6%,77.6%,90.1%,3.5%,16%,28.5%,41%,53.5%,78.5%,91%{transform:translateY(64px);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+  6.2%,18.7%,31.2%,43.7%,56.2%,81.2%,93.7%{transform:none}
+}
+@keyframes mch-before{0%,12.5%,25%,37.5%,50%,75%,87.5%,62.5%,100%{opacity:1}2.8%,15.3%,27.8%,40.3%,52.8%,77.8%,90.3%{opacity:0}}
+@keyframes mch-after{0%,12.5%,25%,37.5%,50%,75%,87.5%,62.5%,100%{opacity:0}2.8%,15.3%,27.8%,40.3%,52.8%,77.8%,90.3%{opacity:1}}
+@keyframes mch-strike{0%,2.4%,14.9%,27.4%,39.9%,52.4%,77.4%,89.9%{opacity:0}2.8%,15.3%,27.8%,40.3%,52.8%,77.8%,90.3%,3.6%,16.1%,28.6%,41.1%,53.6%,78.6%,91.1%{opacity:1}5%,17.5%,30%,42.5%,55%,80%,92.5%,100%{opacity:0}}
+
+/* 12 and 8 teeth: 840 and 1260 degrees both land on a matching tooth, so the loop is seamless. */
+.mch-gear{animation:mch-gear var(--loop) linear infinite}
+.mch-gear.small{animation-name:mch-pinion}
+@keyframes mch-gear{
+  56%{transform:rotate(560deg);animation-timing-function:cubic-bezier(.3,.45,.6,1)}
+  62%{transform:rotate(600deg)}
+  75%{transform:rotate(600deg);animation-timing-function:cubic-bezier(.4,0,.7,.55)}
+  81%{transform:rotate(640deg)}
+  100%{transform:rotate(840deg)}
+}
+@keyframes mch-pinion{
+  56%{transform:rotate(-840deg);animation-timing-function:cubic-bezier(.3,.45,.6,1)}
+  62%{transform:rotate(-900deg)}
+  75%{transform:rotate(-900deg);animation-timing-function:cubic-bezier(.4,0,.7,.55)}
+  81%{transform:rotate(-960deg)}
+  100%{transform:rotate(-1260deg)}
+}
+.mch-shake{animation:mch-shake var(--loop) linear infinite}
+@keyframes mch-shake{0%,39%,61%,100%{transform:none}40%,42%,44%,46%,48%,50%,52%,54%,56%,58%,60%{transform:translateX(1.6px)}41%,43%,45%,47%,49%,51%,53%,55%,57%,59%{transform:translateX(-1.6px)}}
+.mch-wrench{transform:rotate(-40deg);animation:mch-wrench var(--loop) ease-in-out infinite}
+@keyframes mch-wrench{0%,63%{transform:rotate(-62deg)}66%{transform:rotate(-18deg)}68.5%{transform:rotate(-62deg)}71.5%{transform:rotate(-18deg)}74%,100%{transform:rotate(-62deg)}}
+.mch-halo{opacity:.3;fill:#F08A1D;transform:scale(1.7);animation:mch-halo var(--loop) ease-out infinite}
+@keyframes mch-halo{
+  0%,38%,46%,54%,62%,70%,100%{opacity:0;transform:scale(1)}
+  39%,47%,55%,63%,71%{opacity:.5;transform:scale(1.15)}
+  45.9%,53.9%,61.9%,69.9%,75.5%{opacity:0;transform:scale(2.1)}
+}
+
+/* ---- sensors and gateway ---- */
+.mch-led{animation:mch-led 1.125s ease-in-out infinite}
+@keyframes mch-led{50%{opacity:.35}}
+.mch-wire path{fill:none;stroke:#B4C6E6;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.mch-wire .mch-pulse{stroke:var(--accent);stroke-width:7;stroke-dasharray:10 40;animation:mch-healthy var(--loop) linear infinite,mch-pulse 1.125s linear infinite}
+.mch-wire .mch-pulse.warm{stroke:#F08A1D;animation-name:mch-alerting,mch-pulse}
+@keyframes mch-pulse{to{stroke-dashoffset:-50}}
+
+/* ---- dashboard ---- */
+.mch-trace{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;transform:translateX(-385px);animation:mch-scroll var(--loop) linear infinite}
+.mch-trace.warm{stroke:#F0603A;stroke-width:3}
+@keyframes mch-scroll{from{transform:none}to{transform:translateX(-700px)}}
+.mch-limit{fill:none;stroke:#F08A1D;stroke-width:2;stroke-dasharray:6 5}
+.mch-ring{fill:none;stroke:#E1EAF8;stroke-width:8}
+.mch-ring.value{stroke:#17A86B;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:28;animation:mch-ring var(--loop) ease-in-out infinite}
+.mch-ring.value.warm{stroke:#F08A1D;animation:mch-ring var(--loop) ease-in-out infinite,mch-alerting var(--loop) linear infinite}
+@keyframes mch-ring{0%,38%{stroke-dashoffset:14}46%,75%{stroke-dashoffset:28}82%,100%{stroke-dashoffset:14}}
+
+/* Later states stack on top of "ok", which never leaves, so a swap never shows a hole. */
+.mch .mch-pill text{font-size:14px;font-weight:650;fill:#0A5E3B}
+.mch-pill rect{fill:#D3F2E4}
+.mch .mch-pill.warn text{fill:#863F00}.mch-pill.warn rect{fill:#FFE3B8}
+.mch .mch-pill.service text{fill:#1247B0}.mch-pill.service rect{fill:#D3E2FD}
+.mch-pill.warn{animation:mch-warn-in var(--loop) step-end infinite}
+.mch-pill.service{opacity:0;animation:mch-service-in var(--loop) step-end infinite}
+@keyframes mch-warn-in{0%,38%{opacity:0}39%,63%{opacity:1}63.1%,100%{opacity:0}}
+@keyframes mch-service-in{0%,61.5%{opacity:0}62.5%,75.5%{opacity:1}77%,100%{opacity:0}}
+
+.mch-card{transform-box:fill-box;transform-origin:50% 50%}
+.mch-card rect{fill:#fff;stroke:#17A86B;stroke-width:2}
+.mch-card circle{fill:#17A86B}
+.mch-card path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.mch-card.warn rect{fill:#FFF7EA;stroke:#F08A1D;stroke-width:2.5}.mch-card.warn circle{fill:#F08A1D}
+.mch-card.service rect{fill:#F2F7FF;stroke:var(--accent)}.mch-card.service circle{fill:var(--accent)}
+.mch-card.ok{animation:mch-card-ok var(--loop) ease-out infinite}
+.mch-card.warn{animation:mch-card-warn var(--loop) ease-out infinite}
+.mch-card.service{opacity:0;animation:mch-card-service var(--loop) ease-out infinite}
+@keyframes mch-card-ok{0%,75.5%{transform:none}75.6%{transform:scale(.94)}78%{transform:scale(1.05)}80.5%,100%{transform:none}}
+@keyframes mch-card-warn{0%,38%{opacity:0;transform:scale(.9)}38.5%{opacity:1}40.5%{transform:scale(1.06)}43%,63%{opacity:1;transform:none}63.1%,100%{opacity:0;transform:none}}
+@keyframes mch-card-service{0%,61.5%{opacity:0;transform:scale(.94)}62%{opacity:1}63.5%,75.5%{opacity:1;transform:none}75.6%,100%{opacity:0;transform:none}}

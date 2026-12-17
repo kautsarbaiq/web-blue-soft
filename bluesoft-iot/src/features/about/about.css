@@ -1,0 +1,48 @@
+/* About page. Scoped under .about-page; tokens come from assets/styles/index.css */
+.about-page .pill{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem 1.1rem;border:1px solid #B9CFF8;border-radius:999px;background:var(--bg);color:var(--accent);font-weight:600;font-size:.88rem}
+.about-page .pill:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.about-page h2.title{max-width:17em}
+.about-page .center h2.title{margin-inline:auto}
+
+.about-page .about-banner .wrap{display:flex;flex-direction:column;align-items:center;gap:1.2rem;padding:120px 0 130px;text-align:center}
+.about-page .about-banner h1{margin:0;font-size:clamp(3.4rem,8vw,6.4rem);line-height:1}
+.about-page .about-banner .crumbs{margin:0;font-size:1rem}
+
+.about-page .company-head{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:end;margin-bottom:3rem}
+.about-page .company-head .title{margin-bottom:0}
+.about-page .company-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem}
+.about-page .company .numbers{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem 2rem;padding:3rem;border-radius:22px;background:radial-gradient(22rem 16rem at 100% 100%,rgba(30,111,255,.28),transparent 70%),var(--bg)}
+.about-page .company .numbers b{display:block;font:700 clamp(2.8rem,4.6vw,4rem)/1 var(--font-head);color:var(--accent);font-variant-numeric:tabular-nums}
+.about-page .company .numbers span{color:var(--muted);font-weight:500}
+.about-page .company .reach{position:relative;display:flex;align-items:flex-end;min-height:320px;padding:2.2rem;border-radius:22px;overflow:hidden;background:linear-gradient(150deg,var(--hero1),var(--hero2));color:#fff}
+.about-page .company .reach>svg{position:absolute;top:-64px;right:-70px;width:400px;max-width:none;opacity:.8}
+.about-page .company .reach:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,var(--hero1) 48%)}
+.about-page .company .reach>div{position:relative;z-index:1}
+.about-page .company .reach h3{font-size:1.7rem;line-height:1.15}
+.about-page .company .reach p{color:#C4D0EC;margin-top:.3rem}
+.about-page .company-bar{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;width:min(760px,100%);margin:1.8rem auto 0;padding:.8rem .8rem .8rem 2rem;border-radius:999px;background:var(--bg);font-weight:500}
+
+.about-page .flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem;margin-top:3.6rem}
+.about-page .flow li{position:relative}
+.about-page .flow li:nth-child(even){margin-top:3.6rem}
+.about-page .flow .disc{position:relative;width:116px;height:116px;margin:0 auto 1.3rem;border-radius:50%;background:var(--bg);color:var(--accent);display:grid;place-items:center;font-size:2.5rem}
+.about-page .flow .disc .ic{stroke-width:1.5}
+.about-page .flow .disc span{position:absolute;top:2px;right:2px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 1.05rem var(--font-head)}
+.about-page .flow .swoop{position:absolute;top:34px;left:calc(50% + 74px);width:calc(100% - 108px);fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.about-page .flow li:nth-child(even) .swoop{transform:scaleY(-1)}
+.about-page .flow h3{font-size:1.5rem}
+.about-page .flow p{color:var(--muted);font-size:.95rem;margin-top:.3rem}
+
+@media(max-width:900px){
+  .about-page .company-head,.about-page .company-grid{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+  .about-page .flow{grid-template-columns:1fr 1fr}
+  .about-page .flow li:nth-child(even){margin-top:0}
+  .about-page .flow .swoop{display:none}
+}
+@media(max-width:600px){
+  .about-page .sec{padding:72px 0}
+  .about-page .about-banner .wrap{padding:80px 0 90px}
+  .about-page .company .numbers{padding:1.8rem 1.5rem;gap:1.8rem 1rem}
+  .about-page .company-bar{flex-direction:column;align-items:flex-start;border-radius:22px;padding:1.5rem}
+  .about-page .flow{grid-template-columns:1fr;gap:2.4rem;max-width:300px;margin-inline:auto}
+}
