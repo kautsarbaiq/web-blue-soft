@@ -1,13 +1,11 @@
 import { lazy, Suspense, type ReactElement } from 'react'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { Loader } from '@/components/common/Loader'
 import { RootLayout } from './RootLayout'
 
 const HomePage = lazy(() => import('@/features/home/pages/HomePage'))
 const AboutPage = lazy(() => import('@/features/about/pages/AboutPage'))
 const CareerPage = lazy(() => import('@/features/career/pages/CareerPage'))
-const CaseStudiesPage = lazy(() => import('@/features/case-studies/pages/CaseStudiesPage'))
-const ClientStoriesPage = lazy(() => import('@/features/client-stories/pages/ClientStoriesPage'))
 const ContactPage = lazy(() => import('@/features/contact/pages/ContactPage'))
 const HowWeWorkPage = lazy(() => import('@/features/how-we-work/pages/HowWeWorkPage'))
 const IndustryPage = lazy(() => import('@/features/industries/pages/IndustryPage'))
@@ -35,8 +33,9 @@ export const router = createBrowserRouter([
       { index: true, element: withSuspense(<HomePage />) },
       { path: 'about', element: withSuspense(<AboutPage />) },
       { path: 'career', element: withSuspense(<CareerPage />) },
-      { path: 'case-studies', element: withSuspense(<CaseStudiesPage />) },
-      { path: 'client-stories', element: withSuspense(<ClientStoriesPage />) },
+      // Pages taken off the site; old links go to the home page.
+      { path: 'case-studies', element: <Navigate to="/" replace /> },
+      { path: 'client-stories', element: <Navigate to="/" replace /> },
       { path: 'contact', element: withSuspense(<ContactPage />) },
       { path: 'how-we-work', element: withSuspense(<HowWeWorkPage />) },
       { path: 'industries/:slug', element: withSuspense(<IndustryPage />) },

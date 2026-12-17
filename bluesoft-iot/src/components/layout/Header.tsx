@@ -9,8 +9,6 @@ const MOBILE_BREAKPOINT = 1080
 
 const companyLinks = [
   { to: '/how-we-work', label: 'How We Work', icon: siteIcons['companyNav.process'] },
-  { to: '/case-studies', label: 'Case Studies', icon: siteIcons['companyNav.caseStudies'] },
-  { to: '/client-stories', label: 'Client Stories', icon: siteIcons['companyNav.testimonials'] },
   { to: '/career', label: 'Careers', icon: siteIcons['companyNav.careers'] },
 ]
 
