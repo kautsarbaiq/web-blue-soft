@@ -107,6 +107,8 @@ export function useContactForm() {
     reset,
     isSubmitting: mutation.isPending,
     isSent: mutation.isSuccess,
+    hasFailed: mutation.isError,
+    outcome: mutation.data,
     submittedEmail,
   }
 }

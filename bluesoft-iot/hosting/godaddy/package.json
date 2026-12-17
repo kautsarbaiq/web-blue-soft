@@ -1,0 +1,11 @@
+{
+  "name": "bluesoft-iot-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "build": "echo \"Already built\"",
+    "start": "node server.js"
+  }
+}

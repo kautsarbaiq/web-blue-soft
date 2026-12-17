@@ -1,14 +1,11 @@
-import { buildMailto } from '@/utils/mailto'
+import { sendEnquiry } from '@/services/enquiryService'
 import type { ContactFormValues } from '../types/contact.types'
 
-/**
- * There is no contact endpoint yet, so the enquiry is handed to the visitor's email app
- * as a prefilled message. Swap this for an axios call once the backend exists.
- */
-export async function submitContactForm(values: ContactFormValues): Promise<void> {
-  window.location.href = buildMailto(
-    `Website enquiry from ${values.name.trim()}`,
-    [
+export function submitContactForm(values: ContactFormValues) {
+  return sendEnquiry({
+    subject: `Website enquiry from ${values.name.trim()}`,
+    replyTo: values.email.trim(),
+    fields: [
       ['Name', values.name],
       ['Email', values.email],
       ['Phone', values.phone],
@@ -17,6 +14,6 @@ export async function submitContactForm(values: ContactFormValues): Promise<void
       ['Budget', values.budget],
       ['Timeline', values.timeline],
     ],
-    values.message,
-  )
+    message: values.message,
+  })
 }

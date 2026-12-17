@@ -1,4 +1,5 @@
 import { company, emailHref } from '@/config/company'
+import { useEnquiry } from '@/hooks/useEnquiry'
 import { useRef, useState, type FormEvent } from 'react'
 
 interface PartnerApplyFormProps {
@@ -27,7 +28,7 @@ const POINTS = [
 type FieldName = 'name' | 'email' | 'company' | 'type' | 'message' | 'agree'
 
 export function PartnerApplyForm({ selectedTier, onTierChange }: PartnerApplyFormProps) {
-  const [submitted, setSubmitted] = useState(false)
+  const { submit, isSending, hasFailed, outcome } = useEnquiry()
   const [invalid, setInvalid] = useState<Set<FieldName>>(new Set())
 
   const nameRef = useRef<HTMLInputElement>(null)
@@ -74,11 +75,19 @@ export function PartnerApplyForm({ selectedTier, onTierChange }: PartnerApplyFor
     const website = websiteRef.current?.value.trim() ?? ''
     const message = messageRef.current?.value.trim() ?? ''
 
-    const body = `Name: ${name}\nEmail: ${email}\nCompany: ${company}\nPhone: ${phone}\nWebsite: ${website}\nTier: ${type}\n\n${message}`
-    const subject = `Partner Program application - ${company}`
-
-    setSubmitted(true)
-    window.location.href = `${emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    submit({
+      subject: `Partner Program application - ${company}`,
+      replyTo: email,
+      fields: [
+        ['Name', name],
+        ['Email', email],
+        ['Company', company],
+        ['Phone', phone],
+        ['Website', website],
+        ['Tier', type],
+      ],
+      message,
+    })
   }
 
   return (
@@ -109,7 +118,7 @@ export function PartnerApplyForm({ selectedTier, onTierChange }: PartnerApplyFor
         </div>
 
         <div className="fcard rv">
-          {submitted ? (
+          {outcome ? (
             <div className="ok" role="status" aria-live="polite">
               <div className="ibox">
                 <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -117,6 +126,9 @@ export function PartnerApplyForm({ selectedTier, onTierChange }: PartnerApplyFor
                 </svg>
               </div>
               <h3>Thank you for applying!</h3>
+              {outcome === 'sent' ? (
+                <p>We have your application and will reply by email within two business days.</p>
+              ) : (
               <p>
                 Your email app should open with your application pre-filled &mdash; just press send. If it
                 doesn&rsquo;t, write to us at{' '}
@@ -125,6 +137,7 @@ export function PartnerApplyForm({ selectedTier, onTierChange }: PartnerApplyFor
                 </a>{' '}
                 and we will reply within two business days.
               </p>
+              )}
             </div>
           ) : (
             <div>
@@ -178,10 +191,15 @@ export function PartnerApplyForm({ selectedTier, onTierChange }: PartnerApplyFor
                 </div>
                 <label className="agree">
                   <input ref={agreeRef} type="checkbox" required />
-                  <span>I agree to be contacted about the Bluesoft Partner Program and accept the Privacy Policy.</span>
+                  <span>I agree to be contacted about the Bluesoft Partner Program.</span>
                 </label>
-                <button type="submit" className="btn btn-a">
-                  Submit Application
+                {hasFailed && (
+                  <p className="form-error full" role="alert">
+                    Your application was not sent. Please try again, or write to us at <a href={emailHref}>{company.email}</a>.
+                  </p>
+                )}
+                <button type="submit" className="btn btn-a" disabled={isSending}>
+                  {isSending ? 'Sending…' : 'Submit Application'}
                   <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <line x1="22" y1="2" x2="11" y2="13" />
                     <polygon points="22 2 15 22 11 13 2 9 22 2" />

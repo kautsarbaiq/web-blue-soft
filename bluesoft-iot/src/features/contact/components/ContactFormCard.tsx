@@ -34,6 +34,8 @@ export function ContactFormCard() {
     reset,
     isSubmitting,
     isSent,
+    hasFailed,
+    outcome,
     submittedEmail,
   } = useContactForm()
 
@@ -44,12 +46,23 @@ export function ContactFormCard() {
           <div className="tick">
             <InlineSvg className="ic" {...siteIcons['misc.check']} />
           </div>
-          <h3>One last step: press send</h3>
-          <p>
-            Your email app should now be open with your enquiry filled in. Send it and we will reply to <b>{submittedEmail}</b>{' '}
-            within one business day. If nothing opened, write to us at{' '}
-            <a href={emailHref}>{company.email}</a>.
-          </p>
+          {outcome === 'sent' ? (
+            <>
+              <h3>Thank you, we have your enquiry</h3>
+              <p>
+                We will reply to <b>{submittedEmail}</b> within one business day.
+              </p>
+            </>
+          ) : (
+            <>
+              <h3>One last step: press send</h3>
+              <p>
+                Your email app should now be open with your enquiry filled in. Send it and we will reply to{' '}
+                <b>{submittedEmail}</b> within one business day. If nothing opened, write to us at{' '}
+                <a href={emailHref}>{company.email}</a>.
+              </p>
+            </>
+          )}
           <button type="button" className="btn btn-o" onClick={reset}>
             Back to the form
           </button>
@@ -199,6 +212,11 @@ export function ContactFormCard() {
           {isSubmitting ? 'Sending…' : 'Send Message'}{' '}
           <InlineSvg className="ic" {...siteIcons['footer.send']} />
         </button>
+        {hasFailed && (
+          <p className="form-error" role="alert">
+            Your message was not sent. Please try again, or write to us at <a href={emailHref}>{company.email}</a>.
+          </p>
+        )}
         <p className="fnote">We never share your details. Typical reply time: under one business day.</p>
       </form>
     </div>

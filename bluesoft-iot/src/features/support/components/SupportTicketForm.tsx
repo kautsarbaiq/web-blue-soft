@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { buildMailto } from '@/utils/mailto'
+import { company } from '@/config/company'
+import { useEnquiry } from '@/hooks/useEnquiry'
 
 const initialForm = {
   name: '',
@@ -12,11 +13,11 @@ const initialForm = {
 }
 
 type FormState = typeof initialForm
-type TicketResult = { kind: 'error' | 'success'; text: string } | null
 
 export function SupportTicketForm() {
   const [form, setForm] = useState<FormState>(initialForm)
-  const [result, setResult] = useState<TicketResult>(null)
+  const [incomplete, setIncomplete] = useState(false)
+  const { submit, isSending, hasFailed, outcome } = useEnquiry()
 
   function update<K extends keyof FormState>(key: K, value: string) {
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -28,14 +29,14 @@ export function SupportTicketForm() {
     const email = form.email.trim()
     const description = form.description.trim()
 
-    if (!name || !/^\S+@\S+\.\S+$/.test(email) || !description) {
-      setResult({ kind: 'error', text: 'Please add your name, a valid email and a description.' })
-      return
-    }
+    const isValid = name !== '' && /^\S+@\S+\.\S+$/.test(email) && description !== ''
+    setIncomplete(!isValid)
+    if (!isValid) return
 
-    window.location.href = buildMailto(
-      `Support request: ${form.issueType} (${form.severity})`,
-      [
+    submit({
+      subject: `Support request: ${form.issueType} (${form.severity})`,
+      replyTo: email,
+      fields: [
         ['Name', name],
         ['Email', email],
         ['Company', form.company],
@@ -43,13 +44,16 @@ export function SupportTicketForm() {
         ['Issue type', form.issueType],
         ['Severity', form.severity],
       ],
-      description,
-    )
-    setResult({
-      kind: 'success',
-      text: 'Your email app should now be open with the request filled in. Press send and we will reply by email.',
+      message: description,
     })
   }
+
+  let notice: { text: string; isError?: boolean } | null = null
+  if (incomplete) notice = { text: 'Please add your name, a valid email and a description.', isError: true }
+  else if (hasFailed) notice = { text: `Your request was not sent. Please try again, or write to ${company.email}.`, isError: true }
+  else if (outcome === 'sent') notice = { text: 'Thank you, we have your request. We will reply by email.' }
+  else if (outcome === 'mail-app')
+    notice = { text: 'Your email app should now be open with the request filled in. Press send and we will reply by email.' }
 
   return (
     <section className="sec alt" id="ticket">
@@ -203,8 +207,8 @@ export function SupportTicketForm() {
               onChange={(e) => update('description', e.target.value)}
             />
           </div>
-          <button className="btn btn-a" type="submit">
-            Submit Ticket{' '}
+          <button className="btn btn-a" type="submit" disabled={isSending}>
+            {isSending ? 'Sending…' : 'Submit Ticket'}{' '}
             <svg
               className="ic"
               viewBox="0 0 24 24"
@@ -219,9 +223,9 @@ export function SupportTicketForm() {
               <polygon points="22 2 15 22 11 13 2 9 22 2" />
             </svg>
           </button>
-          {result && (
-            <div className={`ok on${result.kind === 'error' ? ' error' : ''}`} role="status">
-              {result.text}
+          {notice && (
+            <div className={`ok on${notice.isError ? ' error' : ''}`} role="status">
+              {notice.text}
             </div>
           )}
         </form>

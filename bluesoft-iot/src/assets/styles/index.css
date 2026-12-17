@@ -756,3 +756,5 @@ footer .logo small{color:var(--accent-hi)}
 @keyframes type-caret{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.split-char{opacity:1;transform:none;clip-path:none}.type-caret{display:none}}
 @media(max-width:560px){.mapbox .pill{bottom:-18px;padding:.7rem 1rem}.mapbox .pill b{font-size:1.1rem}}
+.form-error{margin-top:1rem;padding:.8rem 1rem;border-radius:12px;background:#fff1f3;color:#a81f35;font-size:.9rem}
+.form-error a{font-weight:600;text-decoration:underline}

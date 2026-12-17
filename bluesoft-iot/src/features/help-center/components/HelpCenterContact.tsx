@@ -1,7 +1,7 @@
 import { company as companyInfo, emailHref, mobileHref, officeHref } from '@/config/company'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { buildMailto } from '@/utils/mailto'
+import { useEnquiry } from '@/hooks/useEnquiry'
 
 export function HelpCenterContact() {
   const [name, setName] = useState('')
@@ -9,21 +9,21 @@ export function HelpCenterContact() {
   const [topic, setTopic] = useState('General question')
   const [company, setCompany] = useState('')
   const [message, setMessage] = useState('')
-  const [submitted, setSubmitted] = useState(false)
+  const { submit, isSending, hasFailed, outcome } = useEnquiry()
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
-    window.location.href = buildMailto(
-      `Help Center: ${topic}`,
-      [
+    submit({
+      subject: `Help Center: ${topic}`,
+      replyTo: email.trim(),
+      fields: [
         ['Name', name],
         ['Email', email],
         ['Topic', topic],
         ['Company', company],
       ],
       message,
-    )
-    setSubmitted(true)
+    })
   }
 
   return (
@@ -131,14 +131,24 @@ export function HelpCenterContact() {
                 onChange={(e) => setMessage(e.target.value)}
               />
             </div>
-            <button className="btn btn-a" type="submit">
-              Send Message{' '}
+            <button className="btn btn-a" type="submit" disabled={isSending}>
+              {isSending ? 'Sending…' : 'Send Message'}{' '}
               <svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13" />
                 <polygon points="22 2 15 22 11 13 2 9 22 2" />
               </svg>
             </button>
-            {submitted ? (
+            {outcome === 'sent' ? (
+              <div className="hc-ok on" role="status">
+                Thank you, we have your message. We will reply to your email within one business day.
+              </div>
+            ) : null}
+            {hasFailed ? (
+              <p className="form-error" role="alert">
+                Your message was not sent. Please try again, or write to us at <a href={emailHref}>{companyInfo.email}</a>.
+              </p>
+            ) : null}
+            {outcome === 'mail-app' ? (
               <div className="hc-ok on" role="status">
                 Your email app should now be open with your message filled in. Press send and we will reply within one business
                 day. If nothing opened, write to us at <a href={emailHref}>{companyInfo.email}</a>.

@@ -8,7 +8,8 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "pack:godaddy": "./hosting/godaddy/pack.sh"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.3",
