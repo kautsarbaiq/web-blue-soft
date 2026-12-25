@@ -1,3 +1,4 @@
+import { showCompanyNumbers } from '@/config/company'
 import { emailHref } from '@/config/company'
 import { useEffect, useRef } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
@@ -42,7 +43,7 @@ export default function IndustryPage() {
   return (
     <div className="ind-page" ref={containerRef}>
       <IndustryHero data={data} />
-      <IndustryStats stats={data.stats} />
+      {showCompanyNumbers && <IndustryStats stats={data.stats} />}
       <IndustryOverview data={data} />
       <IndustryModules data={data} />
       <IndustryWhy data={data} />

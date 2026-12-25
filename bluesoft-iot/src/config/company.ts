@@ -14,6 +14,12 @@ export const company = {
   hours: 'Mon – Fri · 9:00 – 18:00',
 } as const
 
+/**
+ * Projects delivered, years of experience, engineers and client satisfaction.
+ * Hidden across the whole site until the figures are confirmed; set to true to bring them back.
+ */
+export const showCompanyNumbers: boolean = false
+
 export const emailHref = `mailto:${company.email}`
 
 export const mobileHref = `tel:+${company.mobileDigits}`

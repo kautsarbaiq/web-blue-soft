@@ -1,3 +1,4 @@
+import { showCompanyNumbers } from '@/config/company'
 import { emailHref } from '@/config/company'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
@@ -239,6 +240,8 @@ export default function PenetrationTestingPage() {
                 <span>Testing Services</span>
               </div>
             </div>
+            {showCompanyNumbers && (
+              <>
             <div className="st">
               <div className="ibox">
                 <InlineSvg className="ic" {...peopleIcon} />
@@ -257,6 +260,8 @@ export default function PenetrationTestingPage() {
                 <span>Years of Experience</span>
               </div>
             </div>
+              </>
+            )}
             <div className="st">
               <div className="ibox">
                 <InlineSvg className="ic" {...refreshIconRef} />

@@ -1,7 +1,9 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { InlineSvg } from '@/components/common/InlineSvg'
 import { SplitText } from '@/components/common/SplitText'
 import { StatCounter } from '@/components/common/StatCounter'
+import { showCompanyNumbers } from '@/config/company'
 import { siteIcons } from '@/assets/icons/siteIcons'
 
 const stats = [
@@ -9,6 +11,13 @@ const stats = [
   { to: 8, suffix: '+', label: 'Expert engineers' },
   { to: 15, suffix: '+', label: 'Years of experience' },
   { to: 9, suffix: '/10', label: 'Client satisfaction' },
+]
+
+const builds = [
+  { to: '/services/custom-software', icon: siteIcons['servicesMega.mobileApps'], tone: '#1E6FFF', label: 'Custom software and apps' },
+  { to: '/services/ai-machine-learning', icon: siteIcons['servicesMega.dataAnalytics'], tone: '#6B45D9', label: 'AI and data' },
+  { to: '/services/iot-platforms', icon: siteIcons['mission.mission'], tone: '#C2580A', label: 'IoT and automation' },
+  { to: '/services/cloud-devops', icon: siteIcons['servicesMega.cloudDevops'], tone: '#0B7F68', label: 'Cloud platforms' },
 ]
 
 export function AboutCompany() {
@@ -29,6 +38,7 @@ export function AboutCompany() {
         </div>
 
         <div className="company-grid">
+          {showCompanyNumbers ? (
           <div className="numbers rv">
             {stats.map((stat) => (
               <div key={stat.label}>
@@ -37,6 +47,18 @@ export function AboutCompany() {
               </div>
             ))}
           </div>
+          ) : (
+            <ul className="builds rv">
+              {builds.map((item) => (
+                <li key={item.to} style={{ '--tone': item.tone } as CSSProperties}>
+                  <Link to={item.to}>
+                    <InlineSvg className="ic" {...item.icon} />
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="reach rv">
             <InlineSvg viewBox={siteIcons['about.heroArt'].viewBox} icon={siteIcons['about.heroArt'].icon} />
             <div>

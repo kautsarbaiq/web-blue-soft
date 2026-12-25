@@ -33,6 +33,26 @@
 .about-page .flow h3{font-size:1.5rem}
 .about-page .flow p{color:var(--muted);font-size:.95rem;margin-top:.3rem}
 
+.about-page .builds{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.about-page .builds a{display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem;height:100%;padding:1.5rem;border-radius:22px;background:linear-gradient(150deg,#fff 30%,color-mix(in srgb,var(--tone) 18%,#fff));font:700 1.35rem/1.15 var(--font-head);transition:.3s}
+.about-page .builds a:hover{background-color:#fff;box-shadow:0 26px 40px -28px var(--tone);transform:translateY(-4px)}
+.about-page .builds .ic{width:52px;height:52px;padding:13px;border-radius:16px;background:var(--tone);color:#fff}
+
+.about-page .crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;margin-top:3.2rem;text-align:left}
+.about-page .crew article{padding:1.4rem 1.5rem 1.8rem;border-radius:24px;background:linear-gradient(180deg,color-mix(in srgb,var(--tone) 15%,#fff),color-mix(in srgb,var(--tone) 4%,#fff));transition-delay:var(--d)}
+.about-page .crew .face{position:relative;display:grid;place-items:center;height:170px;margin-bottom:.8rem}
+.about-page .crew .mark,.about-page .crew img{width:92px;height:92px;border-radius:50%;object-fit:cover}
+.about-page .crew .mark{display:grid;place-items:center;background:var(--tone);color:#fff;font:700 2rem var(--font-head);box-shadow:0 18px 30px -14px var(--tone)}
+.about-page .crew svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.about-page .crew .ring{position:absolute;width:138px;height:138px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--tone) 45%,#fff);animation:crew-turn 24s linear infinite}
+.about-page .crew .ring:before{content:"";position:absolute;top:8px;left:18px;width:14px;height:14px;border-radius:50%;background:var(--accent2)}
+.about-page .crew article:hover .ring{animation-duration:6s}
+.about-page .crew h3{font-size:1.45rem;line-height:1.15}
+.about-page .crew .role{display:block;margin-top:.2rem;color:var(--tone);font-weight:600;font-size:.92rem}
+.about-page .crew p{margin-top:.5rem;color:#4A5975;font-size:.95rem}
+@keyframes crew-turn{to{transform:rotate(360deg)}}
+
+@media(max-width:1000px){.about-page .crew{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){
   .about-page .company-head,.about-page .company-grid{grid-template-columns:minmax(0,1fr);gap:1.4rem}
   .about-page .flow{grid-template-columns:1fr 1fr}
@@ -42,6 +62,15 @@
 @media(max-width:600px){
   .about-page .sec{padding:72px 0}
   .about-page .about-banner .wrap{padding:80px 0 90px}
+  .about-page .crew{grid-template-columns:minmax(0,1fr)}
+  .about-page .crew article{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:1.1rem;align-items:center;padding:1.2rem}
+  .about-page .crew .face{grid-row:1/4;height:96px;margin:0}
+  .about-page .crew .mark,.about-page .crew img{width:66px;height:66px;font-size:1.5rem}
+  .about-page .crew svg{width:30px;height:30px}
+  .about-page .crew .ring{width:92px;height:92px}
+  .about-page .crew .ring:before{top:4px;left:11px;width:11px;height:11px}
+  .about-page .builds{gap:.7rem}
+  .about-page .builds a{padding:1.1rem;font-size:1.15rem}
   .about-page .company .numbers{padding:1.8rem 1.5rem;gap:1.8rem 1rem}
   .about-page .company-bar{flex-direction:column;align-items:flex-start;border-radius:22px;padding:1.5rem}
   .about-page .flow{grid-template-columns:1fr;gap:2.4rem;max-width:300px;margin-inline:auto}

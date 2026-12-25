@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { InlineSvg } from '@/components/common/InlineSvg'
 import { LogoMark } from '@/components/common/LogoMark'
 import { siteIcons } from '@/assets/icons/siteIcons'
-import { company, emailHref, mapsHref, mobileHref, officeHref } from '@/config/company'
+import { company, emailHref, mapsHref, mobileHref, officeHref, showCompanyNumbers } from '@/config/company'
 
 export function Footer() {
   const year = new Date().getFullYear()
@@ -95,9 +95,11 @@ export function Footer() {
           <span>
             <InlineSvg className="ic" {...siteIcons['footerBadge.cloudCert']} /> Cloud Certified Engineers
           </span>
-          <span>
-            <InlineSvg className="ic" {...siteIcons['footerBadge.satisfaction']} /> 9/10 Client Satisfaction
-          </span>
+          {showCompanyNumbers && (
+            <span>
+              <InlineSvg className="ic" {...siteIcons['footerBadge.satisfaction']} /> 9/10 Client Satisfaction
+            </span>
+          )}
           <span>
             <InlineSvg className="ic" {...siteIcons['footerBadge.worldwide']} /> Serving Clients Worldwide
           </span>

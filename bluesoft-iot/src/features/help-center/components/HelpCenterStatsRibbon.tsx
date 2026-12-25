@@ -1,4 +1,6 @@
-const stats = [
+import { showCompanyNumbers } from '@/config/company'
+
+const allStats = [
   {
     value: '1 Day',
     label: 'Typical reply time',
@@ -40,6 +42,8 @@ const stats = [
     ),
   },
 ]
+
+const stats = allStats.filter((stat) => showCompanyNumbers || stat.value !== '9/10')
 
 export function HelpCenterStatsRibbon() {
   return (

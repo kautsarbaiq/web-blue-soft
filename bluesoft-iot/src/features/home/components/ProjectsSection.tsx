@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { SplitText } from '@/components/common/SplitText'
 import { useInView } from '@/hooks/useInView'
@@ -50,7 +50,7 @@ export function ProjectsSection() {
           <h2 className="title"><SplitText text="Projects we have built" /></h2>
           <p className="lead">Six solutions for factories, fleets, communities and back offices. Pick one to see what it does.</p>
         </div>
-        <div className={`showcase${inView ? '' : ' paused'}`} ref={showcase}>
+        <div className={`showcase${inView ? '' : ' paused'}`} ref={showcase} style={{ '--tone': project.tone } as CSSProperties}>
           <div className="list" ref={list} role="tablist" aria-label="Projects" aria-orientation="vertical" onKeyDown={handleKeyDown}>
             {projects.map((item, i) => (
               <button

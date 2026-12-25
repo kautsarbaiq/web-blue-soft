@@ -10,7 +10,7 @@ import '../about.css'
 
 const PAGE_TITLE = 'About Us — BLUESOFT IOT SDN BHD | AI, IoT & Software Development'
 const PAGE_DESCRIPTION =
-  'Learn about BLUESOFT IOT SDN BHD — our mission, values, leadership team and how we build AI, IoT, cloud and mobile software from Shah Alam, Malaysia.'
+  'Learn about BLUESOFT IOT SDN BHD — our mission, values, team and how we build AI, IoT, cloud and mobile software from Shah Alam, Malaysia.'
 
 export default function AboutPage() {
   const containerRef = useRef<HTMLElement>(null)

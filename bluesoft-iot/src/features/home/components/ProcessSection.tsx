@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { SplitText } from '@/components/common/SplitText'
 
@@ -19,8 +20,8 @@ export function ProcessSection() {
           </Link>
         </div>
         <ol className="path">
-          {steps.map((step) => (
-            <li key={step.title}>
+          {steps.map((step, i) => (
+            <li key={step.title} className="rv" style={{ '--d': `${i * 120}ms` } as CSSProperties}>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </li>

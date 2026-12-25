@@ -190,6 +190,7 @@ html.hp .dots button.on i:after{animation-play-state:paused}
 /* stats ribbon */
 .ribbon{position:relative;z-index:6;margin-top:-62px}
 .ribbon .grid{background:var(--bg);border:1px solid var(--line);border-radius:22px;box-shadow:0 40px 70px -40px rgba(10,20,50,.45);display:grid;grid-template-columns:repeat(4,1fr)}
+.ribbon .grid:has(>.st:last-child:nth-child(3)){grid-template-columns:repeat(3,1fr)}.ribbon .grid:has(>.st:last-child:nth-child(2)){grid-template-columns:repeat(2,1fr)}
 .ribbon .st{padding:2rem 1.6rem;display:flex;gap:1rem;align-items:center;border-right:1px solid var(--line)}.ribbon .st:last-child{border:0}
 .ribbon .st .ibox{width:54px;height:54px;border-radius:16px;background:var(--surface);color:var(--accent);display:grid;place-items:center;font-size:1.4rem}
 .ribbon b{font-size:2rem;line-height:1;display:block}.ribbon span{color:var(--muted);font-size:.86rem}
@@ -270,7 +271,7 @@ html.hp .dots button.on i:after{animation-play-state:paused}
 @media(max-width:980px){.bgrid{grid-template-columns:1fr}}
 /* cta */
 .cta-s{padding:0;position:relative;z-index:3}
-.cta-box{background:linear-gradient(120deg,var(--accent),var(--accent2));color:var(--accent-ink);border-radius:30px;padding:3.4rem 3.6rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;margin-bottom:-90px;box-shadow:0 40px 70px -30px var(--accent);position:relative;overflow:hidden}
+.cta-box{background:linear-gradient(110deg,var(--accent) 20%,#1247B8);color:var(--accent-ink);border-radius:30px;padding:3.4rem 3.6rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;margin-bottom:-90px;box-shadow:0 40px 70px -30px var(--accent);position:relative;overflow:hidden}
 .cta-box:after{content:"";position:absolute;right:-60px;top:-80px;width:300px;height:300px;border-radius:50%;border:50px solid rgba(255,255,255,.12)}
 .cta-box h3{font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.25;max-width:640px;position:relative}.cta-box p{opacity:.85;margin-top:.4rem;position:relative}
 .cta-box .btn{background:var(--primary);color:#fff;position:relative}
@@ -665,7 +666,7 @@ footer .wrap{position:relative;z-index:2}
 .ind-page .crumb .ic{width:.8em;height:.8em;transform:rotate(-90deg);opacity:.6}
 .ind-page .crumb b{color:#fff;font-weight:600}
 .ind-page .abt-img{display:grid;place-items:center;min-height:380px}
-.ind-page .abt-img .ind-overview-ic{width:38%;color:#fff;opacity:.9}
+.ind-page .abt-img .ind-overview-ic{fill:none;stroke:currentColor;stroke-width:1.2;width:38%;color:#fff;opacity:.9}
 .ind-page .ind-art{background:var(--glass);border:1px solid var(--glass-line);border-radius:24px;padding:1.6rem;backdrop-filter:blur(8px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
 .ind-page .ind-art-top{display:flex;gap:.4rem;margin-bottom:1.4rem}
 .ind-page .ind-art-dot{width:10px;height:10px;border-radius:50%;display:block}
@@ -702,11 +703,11 @@ footer .wrap{position:relative;z-index:2}
    .abt-img, .checks, .cards, .band, .feats, .steps, .tech, .mq, .faq,
    .cta-s are shared with the home/industry pages) ===== */
 .svc-page .facts{width:100%;background:var(--glass);border:1px solid var(--glass-line);border-radius:24px;padding:1.8rem;backdrop-filter:blur(8px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
-.svc-page .facts .eyebrow{display:block;margin-bottom:1.2rem}
+.svc-page .facts .eyebrow{color:var(--accent-hi);display:block;margin-bottom:1.2rem}
 .svc-page .facts .row{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-top:1px solid var(--glass-line)}
 .svc-page .facts .row:first-of-type{border-top:none}
-.svc-page .facts .row span{color:var(--muted);font-size:.86rem}
-.svc-page .facts .row b{text-align:right;font-size:.92rem}
+.svc-page .facts .row span{color:#C4D0EC;font-size:.86rem}
+.svc-page .facts .row b{color:#fff;text-align:right;font-size:.92rem}
 .svc-page .glass{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:1.8rem;backdrop-filter:blur(8px)}
 .svc-page .em{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-top:1px solid rgba(255,255,255,.12)}
 .svc-page .em:first-of-type{border-top:none}
