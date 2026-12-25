@@ -3,7 +3,7 @@ import { SplitText } from '@/components/common/SplitText'
 import { useInView } from '@/hooks/useInView'
 import { prefersReducedMotion } from '../hooks/useCanvasLoop'
 
-const STEP_MS = 2400
+const STEP_MS = 1300
 
 const steps = [
   { title: 'Sense', text: 'A sensor on the machine measures heat and vibration.', art: <MotorArt /> },

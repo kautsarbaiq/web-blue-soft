@@ -3,17 +3,31 @@ import { Link } from 'react-router-dom'
 import { SplitText } from '@/components/common/SplitText'
 import { useInView } from '@/hooks/useInView'
 import { projects } from '../data/projects'
+import { prefersReducedMotion } from '../hooks/useCanvasLoop'
 import { Scene } from './scenes'
+
+/** How long each project stays up; `.tour` in home.css fills over the same time. */
+const SLIDE_MS = 4000
+/** Scene loops last about 10s, so they run faster while each slide is only up briefly. */
+const TOUR_SCENE_SPEED = 2
 
 export function ProjectsSection() {
   const [active, setActive] = useState(0)
   /** Plays through the projects until the visitor picks one. */
   const [touring, setTouring] = useState(true)
+  const [held, setHeld] = useState(false)
   const showcase = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLDivElement>(null)
-  const inView = useInView(showcase)
+  const screen = useRef<HTMLDivElement>(null)
+  const inView = useInView(showcase, 0.15)
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
   const project = projects[active]
+
+  useEffect(() => {
+    if (!touring || held || !inView || prefersReducedMotion()) return
+    const timer = setTimeout(() => setActive((active + 1) % projects.length), SLIDE_MS)
+    return () => clearTimeout(timer)
+  }, [active, touring, held, inView])
 
   // On small screens the tabs scroll sideways, so keep the active one visible.
   useEffect(() => {
@@ -21,6 +35,11 @@ export function ProjectsSection() {
     const box = list.current
     if (tab && box) box.scrollTo({ left: tab.offsetLeft - (box.clientWidth - tab.clientWidth) / 2, behavior: 'smooth' })
   }, [active])
+
+  useEffect(() => {
+    const animations = screen.current?.getAnimations?.({ subtree: true }) ?? []
+    for (const animation of animations) animation.playbackRate = touring ? TOUR_SCENE_SPEED : 1
+  }, [active, touring])
 
   function select(index: number) {
     setTouring(false)
@@ -50,7 +69,15 @@ export function ProjectsSection() {
           <h2 className="title"><SplitText text="Projects we have built" /></h2>
           <p className="lead">Six solutions for factories, fleets, communities and back offices. Pick one to see what it does.</p>
         </div>
-        <div className={`showcase${inView ? '' : ' paused'}`} ref={showcase} style={{ '--tone': project.tone } as CSSProperties}>
+        <div
+          className={`showcase${inView ? '' : ' paused'}${held ? ' held' : ''}`}
+          ref={showcase}
+          style={{ '--tone': project.tone } as CSSProperties}
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)}
+          onPointerLeave={() => setHeld(false)}
+          onFocus={(e) => e.target.matches(':focus-visible') && setHeld(true)}
+          onBlur={() => setHeld(false)}
+        >
           <div className="list" ref={list} role="tablist" aria-label="Projects" aria-orientation="vertical" onKeyDown={handleKeyDown}>
             {projects.map((item, i) => (
               <button
@@ -67,14 +94,12 @@ export function ProjectsSection() {
                 onClick={() => select(i)}
               >
                 {item.name}
-                {touring && i === active && (
-                  <i className="tour" onAnimationEnd={() => setActive((i + 1) % projects.length)} />
-                )}
+                {touring && i === active && <i className="tour" />}
               </button>
             ))}
           </div>
           <div className="panel" role="tabpanel" id="project-panel" aria-labelledby={`tab-${project.id}`}>
-            <div className="screen" key={project.id}>
+            <div className="screen" ref={screen} key={project.id}>
               <Scene scene={project.scene} />
             </div>
             <div className="about-project" key={`about-${project.id}`}>
